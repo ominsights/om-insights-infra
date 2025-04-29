@@ -12,7 +12,7 @@ lambda_functions:
     ephemeral_storage: 4096
     timeout: 300
     sqs_queue_name: worker  # ✅ matches key exactly
-    handler: "file_processor.src.worker_lambdas.worker.sales_lambda.lambda_handler"
+    handler: "file_processor.src.worker_lambdas.sales.sales_lambda.lambda_handler"
     provisioned_concurrency: 0
   inventory:
     function_name_suffix: inventory-processing

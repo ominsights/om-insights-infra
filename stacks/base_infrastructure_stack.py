@@ -309,6 +309,17 @@ class BaseInfrastructureStack(Stack):
                 effect=iam.Effect.ALLOW
             )
         )
+        # ✅ Add Bedrock InvokeModel permissions (for Titan embeddings)
+        lambda_role.add_to_policy(
+            iam.PolicyStatement(
+                actions=["bedrock:InvokeModel"],
+                resources=[
+                    "arn:aws:bedrock:us-east-1::foundation-model/*"
+                ],
+                effect=iam.Effect.ALLOW
+            )
+        )
+
         # ✅ Allow full AOSS access for managing collections, indexes, templates, reindexing, search, etc.
         lambda_role.add_to_policy(
             iam.PolicyStatement(
