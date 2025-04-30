@@ -2,7 +2,7 @@ project_name: om-insights
 environment: dev
 ecr_repo:
   name: om-insights-om-insights-backend
-  image_tag: dev-latest-1745870166-26cf2f5e-fdeb7b09
+  image_tag: dev-latest-1745983123-26cf2f5e-fdeb7b09
 queues:
   sales:
     name: om-insights-sales-queue-dev

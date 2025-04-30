@@ -1,5 +1,5 @@
 {
-  "app": "python main.py",
+  "app": "python app.py",
   "context": {
     "project_name": "om-insights",
     "environment": "dev"
