@@ -20,7 +20,7 @@ base_stack = BaseInfrastructureStack(app, "OmInsightsBaseInfraStack", env=env)
 # 2. Routing Lambda Stack
 routing_stack = RoutingLambdaStack(
     app,
-    "OmInsightsRoutingStack",
+    "OmInsightsRoutingLambdaStack",
     vpc=base_stack.vpc,
     lambda_role=base_stack.lambda_role,
     sqs_queues=base_stack.sqs_queues,
@@ -36,11 +36,11 @@ routing_stack = RoutingLambdaStack(
 # 3. Worker Lambdas Stack
 processing_stack = ProcessingLambdasStack(
     app,
-    "OmInsightsProcessingStack",
+    "OmInsightsProcessingLambdaStack",
     vpc=base_stack.vpc,
     lambda_role=base_stack.lambda_role,
     repository=routing_stack.repository,  # reused from routing stack
-    image_tag=app.node.try_get_context("image_tag") or "dev-latest-1745983123-26cf2f5e-fdeb7b09",
+    image_tag=routing_stack.image_tag,
     sqs_queues=base_stack.worker_queues,
     efs_file_system=base_stack.efs_file_system,
     efs_access_point=base_stack.efs_access_point,

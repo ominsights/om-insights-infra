@@ -29,6 +29,12 @@ queues:
   inventory: inventory-queue
   marketing: marketing-queue
 
+interface_endpoints:
+  - sqs
+  - ssm
+  - bedrock-runtime
+
+
 dynamodb_read_capacity: 5
 dynamodb_write_capacity: 5
 dynamodb_min_scaling: 5

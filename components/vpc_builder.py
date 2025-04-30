@@ -39,5 +39,11 @@ def build_vpc(scope: Construct, config: dict) -> ec2.Vpc:
         "DynamoDBEndpoint",
         service=ec2.GatewayVpcEndpointAwsService.DYNAMODB
     )
+    interface_services = config.get("interface_endpoints", [])
+    for name in interface_services:
+        vpc.add_interface_endpoint(
+            f"{name.replace('.', '').capitalize()}Endpoint",
+            service=ec2.InterfaceVpcEndpointAwsService(name)
+        )
 
     return vpc

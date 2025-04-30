@@ -54,7 +54,8 @@ class RoutingLambdaStack(Stack):
             "OmInsightsBackendRepo",
             repository_name=ecr_repo_name
         )
-
+        self.repository = repository
+        self.image_tag = image_tag
         # Assemble environment variables
         lambda_env = {
             "DYNAMODB_TABLE": file_metadata_table.table_name,
