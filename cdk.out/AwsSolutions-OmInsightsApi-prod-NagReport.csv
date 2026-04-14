@@ -1,0 +1,2 @@
+Rule ID,Resource ID,Compliance,Exception Reason,Rule Level,Rule Info
+"AwsSolutions-APIG1","OmInsightsApi-prod/HttpApi/DefaultStage/Resource","Suppressed","API Gateway access logging configured at P0B","Error","The API does not have access logging enabled."

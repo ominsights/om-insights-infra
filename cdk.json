@@ -1,7 +1,21 @@
 {
-  "app": "python app.py",
+  "app": "python3 app.py",
+  "watch": {
+    "include": ["**"],
+    "exclude": [
+      "README.md",
+      "cdk*.json",
+      "requirements*.txt",
+      "source.bat",
+      "**/__pycache__",
+      "tests",
+      ".venv"
+    ]
+  },
   "context": {
-    "project_name": "om-insights",
-    "environment": "dev"
+    "@aws-cdk/aws-lambda:recognizeLayerVersion": true,
+    "@aws-cdk/core:checkSecretUsage": true,
+    "@aws-cdk/core:target-partitions": ["aws"],
+    "@aws-cdk/aws-ecs:arnFormatIncludesClusterName": true
   }
 }

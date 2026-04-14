@@ -1,0 +1,131 @@
+{
+ "Resources": {
+  "AlarmTopicD01E77F9": {
+   "Type": "AWS::SNS::Topic",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "environment",
+      "Value": "prod"
+     },
+     {
+      "Key": "project",
+      "Value": "ominsights"
+     }
+    ],
+    "TopicName": "ominsights-alarms-prod"
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsObservability-prod/AlarmTopic/Resource",
+    "cdk_nag": {
+     "rules_to_suppress": [
+      {
+       "reason": "SNS encryption deferred to P0B",
+       "id": "AwsSolutions-SNS2"
+      },
+      {
+       "reason": "SNS SSL enforcement deferred to P0B",
+       "id": "AwsSolutions-SNS3"
+      }
+     ]
+    }
+   }
+  },
+  "BedrockSpendAlarmED603701": {
+   "Type": "AWS::CloudWatch::Alarm",
+   "Properties": {
+    "AlarmActions": [
+     {
+      "Ref": "AlarmTopicD01E77F9"
+     }
+    ],
+    "AlarmDescription": "Bedrock invocations exceeding budget threshold",
+    "AlarmName": "ominsights-prod-bedrock-spend",
+    "ComparisonOperator": "GreaterThanThreshold",
+    "EvaluationPeriods": 1,
+    "MetricName": "Invocations",
+    "Namespace": "AWS/Bedrock",
+    "Period": 86400,
+    "Statistic": "Sum",
+    "Tags": [
+     {
+      "Key": "environment",
+      "Value": "prod"
+     },
+     {
+      "Key": "project",
+      "Value": "ominsights"
+     }
+    ],
+    "Threshold": 500,
+    "TreatMissingData": "notBreaching"
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsObservability-prod/BedrockSpendAlarm/Resource"
+   }
+  },
+  "Dashboard9E4231ED": {
+   "Type": "AWS::CloudWatch::Dashboard",
+   "Properties": {
+    "DashboardBody": "{\"widgets\":[{\"type\":\"text\",\"width\":24,\"height\":2,\"x\":0,\"y\":0,\"properties\":{\"markdown\":\"# OmInsights Production Overview\\nService-specific panels added in P0B.\"}}]}",
+    "DashboardName": "OmInsights-prod-Overview"
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsObservability-prod/Dashboard/Resource"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/z2JwQ7CIBAFv6V3utrqQY9G7xr1bragAUuhYZcQQ/h3g008vZl5PfTbHawbTNRKNbbWDJBvjHIUmOiRyRHku5+NFMeX+0ER0vqoErLUkA8Ww1S/BU5IevAYVE1/KaXqOfIcuYjLh7V3qw10HeybNxnThujYTE+4LvsFE4jH+ZYAAAA="
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsObservability-prod/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "AlarmTopicArn": {
+   "Value": {
+    "Ref": "AlarmTopicD01E77F9"
+   },
+   "Export": {
+    "Name": "ominsights-prod-alarm-topic-arn"
+   }
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,59 @@
+{
+  "/OmInsightsCdn-prod": [
+    {
+      "type": "aws:cdk:stack-tags",
+      "data": [
+        {
+          "key": "environment",
+          "value": "prod"
+        },
+        {
+          "key": "project",
+          "value": "ominsights"
+        }
+      ]
+    }
+  ],
+  "/OmInsightsCdn-prod/CloudFrontDistributionId": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "CloudFrontDistributionId"
+    }
+  ],
+  "/OmInsightsCdn-prod/CloudFrontDomainName": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "CloudFrontDomainName"
+    }
+  ],
+  "/OmInsightsCdn-prod/BootstrapVersion": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "BootstrapVersion"
+    }
+  ],
+  "/OmInsightsCdn-prod/CheckBootstrapVersion": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "CheckBootstrapVersion"
+    }
+  ],
+  "/OmInsightsCdn-prod/SecurityHeaders/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SecurityHeadersE66B69D3"
+    }
+  ],
+  "/OmInsightsCdn-prod/Distribution/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "Distribution830FAC52"
+    }
+  ],
+  "/OmInsightsCdn-prod/CDKMetadata/Default": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "CDKMetadata"
+    }
+  ]
+}

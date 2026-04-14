@@ -1,0 +1,21 @@
+{
+  "version": "53.0.0",
+  "files": {
+    "a34cc9f2405c5e26fc2eb188f9aed53295b770f9cc72d0d04dc7284e2b05f6a2": {
+      "displayName": "OmInsightsCdn-prod Template",
+      "source": {
+        "path": "OmInsightsCdn-prod.template.json",
+        "packaging": "file"
+      },
+      "destinations": {
+        "current_account-ap-south-1-c1183265": {
+          "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-ap-south-1",
+          "objectKey": "a34cc9f2405c5e26fc2eb188f9aed53295b770f9cc72d0d04dc7284e2b05f6a2.json",
+          "region": "ap-south-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-ap-south-1"
+        }
+      }
+    }
+  },
+  "dockerImages": {}
+}

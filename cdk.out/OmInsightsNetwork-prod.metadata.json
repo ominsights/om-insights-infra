@@ -1,0 +1,425 @@
+{
+  "/OmInsightsNetwork-prod": [
+    {
+      "type": "aws:cdk:stack-tags",
+      "data": [
+        {
+          "key": "environment",
+          "value": "prod"
+        },
+        {
+          "key": "project",
+          "value": "ominsights"
+        }
+      ]
+    }
+  ],
+  "/OmInsightsNetwork-prod/VpcId": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "VpcId"
+    }
+  ],
+  "/OmInsightsNetwork-prod/PublicSubnet0": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "PublicSubnet0"
+    }
+  ],
+  "/OmInsightsNetwork-prod/PublicSubnet1": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "PublicSubnet1"
+    }
+  ],
+  "/OmInsightsNetwork-prod/PrivateSubnet0": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "PrivateSubnet0"
+    }
+  ],
+  "/OmInsightsNetwork-prod/PrivateSubnet1": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "PrivateSubnet1"
+    }
+  ],
+  "/OmInsightsNetwork-prod/DataSubnet0": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "DataSubnet0"
+    }
+  ],
+  "/OmInsightsNetwork-prod/DataSubnet1": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "DataSubnet1"
+    }
+  ],
+  "/OmInsightsNetwork-prod/AlbSgId": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "AlbSgId"
+    }
+  ],
+  "/OmInsightsNetwork-prod/EcsSgId": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "EcsSgId"
+    }
+  ],
+  "/OmInsightsNetwork-prod/LambdaSgId": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "LambdaSgId"
+    }
+  ],
+  "/OmInsightsNetwork-prod/ElasticacheSgId": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "ElasticacheSgId"
+    }
+  ],
+  "/OmInsightsNetwork-prod/CloudMapNamespaceId": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "CloudMapNamespaceId"
+    }
+  ],
+  "/OmInsightsNetwork-prod/BootstrapVersion": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "BootstrapVersion"
+    }
+  ],
+  "/OmInsightsNetwork-prod/CheckBootstrapVersion": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "CheckBootstrapVersion"
+    }
+  ],
+  "/OmInsightsNetwork-prod/Vpc/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "Vpc8378EB38"
+    }
+  ],
+  "/OmInsightsNetwork-prod/Vpc/IGW": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "VpcIGWD7BA715C"
+    }
+  ],
+  "/OmInsightsNetwork-prod/Vpc/VPCGW": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "VpcVPCGWBF912B6E"
+    }
+  ],
+  "/OmInsightsNetwork-prod/SgAlb/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SgAlbEA3AC417"
+    }
+  ],
+  "/OmInsightsNetwork-prod/SgLambda/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SgLambda8961DF47"
+    }
+  ],
+  "/OmInsightsNetwork-prod/SgEcsTasks/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SgEcsTasks5193F63D"
+    }
+  ],
+  "/OmInsightsNetwork-prod/SgEcsTasks/from OmInsightsNetworkprodSgAlb9501DEDB:8000-8003": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SgEcsTasksfromOmInsightsNetworkprodSgAlb9501DEDB800080037966D6E1"
+    }
+  ],
+  "/OmInsightsNetwork-prod/SgEcsTasks/from OmInsightsNetworkprodSgLambdaF62ADC2E:8000-8003": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SgEcsTasksfromOmInsightsNetworkprodSgLambdaF62ADC2E800080039BD36952"
+    }
+  ],
+  "/OmInsightsNetwork-prod/SgElasticache/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SgElasticacheCDA5FB27"
+    }
+  ],
+  "/OmInsightsNetwork-prod/SgElasticache/from OmInsightsNetworkprodSgEcsTasks5A573784:6379": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SgElasticachefromOmInsightsNetworkprodSgEcsTasks5A57378463799DBEB8DA"
+    }
+  ],
+  "/OmInsightsNetwork-prod/SgElasticache/from OmInsightsNetworkprodSgLambdaF62ADC2E:6379": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SgElasticachefromOmInsightsNetworkprodSgLambdaF62ADC2E63792E2323C3"
+    }
+  ],
+  "/OmInsightsNetwork-prod/CloudMap/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "CloudMapA6191F34"
+    }
+  ],
+  "/OmInsightsNetwork-prod/SsmVpcId/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SsmVpcIdE4E9FD26"
+    }
+  ],
+  "/OmInsightsNetwork-prod/SsmPrivateSubnetIds/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SsmPrivateSubnetIds0652F468"
+    }
+  ],
+  "/OmInsightsNetwork-prod/SsmAlbSgId/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SsmAlbSgId040953E6"
+    }
+  ],
+  "/OmInsightsNetwork-prod/SsmEcsSgId/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SsmEcsSgId045757D2"
+    }
+  ],
+  "/OmInsightsNetwork-prod/SsmLambdaSgId/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SsmLambdaSgIdA7F48285"
+    }
+  ],
+  "/OmInsightsNetwork-prod/SsmElasticacheSgId/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SsmElasticacheSgId7C257EB2"
+    }
+  ],
+  "/OmInsightsNetwork-prod/SsmCloudMapNamespaceId/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SsmCloudMapNamespaceIdBC39D81B"
+    }
+  ],
+  "/OmInsightsNetwork-prod/CDKMetadata/Default": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "CDKMetadata"
+    }
+  ],
+  "/OmInsightsNetwork-prod/Exports/Output{\"Ref\":\"VpcPublicSubnet1Subnet5C2D37C4\"}": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "ExportsOutputRefVpcPublicSubnet1Subnet5C2D37C4FFA2B456"
+    }
+  ],
+  "/OmInsightsNetwork-prod/Exports/Output{\"Ref\":\"VpcPrivateSubnet1RouteTableB2C5B500\"}": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "ExportsOutputRefVpcPrivateSubnet1RouteTableB2C5B500BF514E65"
+    }
+  ],
+  "/OmInsightsNetwork-prod/Exports/Output{\"Ref\":\"VpcPrivateSubnet2RouteTableA678073B\"}": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "ExportsOutputRefVpcPrivateSubnet2RouteTableA678073BD080831A"
+    }
+  ],
+  "/OmInsightsNetwork-prod/Exports/Output{\"Ref\":\"VpcDataSubnet1RouteTable8A39B5EF\"}": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "ExportsOutputRefVpcDataSubnet1RouteTable8A39B5EF3DFD1AE3"
+    }
+  ],
+  "/OmInsightsNetwork-prod/Exports/Output{\"Ref\":\"VpcDataSubnet2RouteTableB4F85DDC\"}": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "ExportsOutputRefVpcDataSubnet2RouteTableB4F85DDC3DE8C2B4"
+    }
+  ],
+  "/OmInsightsNetwork-prod/Exports/Output{\"Fn::GetAtt\":[\"SgAlbEA3AC417\",\"GroupId\"]}": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "ExportsOutputFnGetAttSgAlbEA3AC417GroupId6CDB1929"
+    }
+  ],
+  "/OmInsightsNetwork-prod/Exports/Output{\"Ref\":\"VpcPrivateSubnet1Subnet536B997A\"}": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "ExportsOutputRefVpcPrivateSubnet1Subnet536B997AFD4CC940"
+    }
+  ],
+  "/OmInsightsNetwork-prod/Exports/Output{\"Ref\":\"VpcPrivateSubnet2Subnet3788AAA1\"}": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "ExportsOutputRefVpcPrivateSubnet2Subnet3788AAA1380949A3"
+    }
+  ],
+  "/OmInsightsNetwork-prod/Exports/Output{\"Fn::GetAtt\":[\"Vpc8378EB38\",\"CidrBlock\"]}": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "ExportsOutputFnGetAttVpc8378EB38CidrBlock14DD2396"
+    }
+  ],
+  "/OmInsightsNetwork-prod/Exports/Output{\"Ref\":\"Vpc8378EB38\"}": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "ExportsOutputRefVpc8378EB38272D6E3A"
+    }
+  ],
+  "/OmInsightsNetwork-prod/Exports/Output{\"Fn::GetAtt\":[\"SgElasticacheCDA5FB27\",\"GroupId\"]}": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "ExportsOutputFnGetAttSgElasticacheCDA5FB27GroupId7E115050"
+    }
+  ],
+  "/OmInsightsNetwork-prod/Exports/Output{\"Ref\":\"VpcDataSubnet1Subnet8E3CA4ED\"}": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "ExportsOutputRefVpcDataSubnet1Subnet8E3CA4EDBB6D2B2E"
+    }
+  ],
+  "/OmInsightsNetwork-prod/Exports/Output{\"Ref\":\"VpcDataSubnet2Subnet25D1B0F6\"}": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "ExportsOutputRefVpcDataSubnet2Subnet25D1B0F65BC21239"
+    }
+  ],
+  "/OmInsightsNetwork-prod/Vpc/PublicSubnet1/Subnet": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "VpcPublicSubnet1Subnet5C2D37C4"
+    }
+  ],
+  "/OmInsightsNetwork-prod/Vpc/PublicSubnet1/RouteTable": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "VpcPublicSubnet1RouteTable6C95E38E"
+    }
+  ],
+  "/OmInsightsNetwork-prod/Vpc/PublicSubnet1/RouteTableAssociation": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "VpcPublicSubnet1RouteTableAssociation97140677"
+    }
+  ],
+  "/OmInsightsNetwork-prod/Vpc/PublicSubnet1/DefaultRoute": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "VpcPublicSubnet1DefaultRoute3DA9E72A"
+    }
+  ],
+  "/OmInsightsNetwork-prod/Vpc/PublicSubnet2/Subnet": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "VpcPublicSubnet2Subnet691E08A3"
+    }
+  ],
+  "/OmInsightsNetwork-prod/Vpc/PublicSubnet2/RouteTable": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "VpcPublicSubnet2RouteTable94F7E489"
+    }
+  ],
+  "/OmInsightsNetwork-prod/Vpc/PublicSubnet2/RouteTableAssociation": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "VpcPublicSubnet2RouteTableAssociationDD5762D8"
+    }
+  ],
+  "/OmInsightsNetwork-prod/Vpc/PublicSubnet2/DefaultRoute": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "VpcPublicSubnet2DefaultRoute97F91067"
+    }
+  ],
+  "/OmInsightsNetwork-prod/Vpc/PrivateSubnet1/Subnet": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "VpcPrivateSubnet1Subnet536B997A"
+    }
+  ],
+  "/OmInsightsNetwork-prod/Vpc/PrivateSubnet1/RouteTable": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "VpcPrivateSubnet1RouteTableB2C5B500"
+    }
+  ],
+  "/OmInsightsNetwork-prod/Vpc/PrivateSubnet1/RouteTableAssociation": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "VpcPrivateSubnet1RouteTableAssociation70C59FA6"
+    }
+  ],
+  "/OmInsightsNetwork-prod/Vpc/PrivateSubnet2/Subnet": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "VpcPrivateSubnet2Subnet3788AAA1"
+    }
+  ],
+  "/OmInsightsNetwork-prod/Vpc/PrivateSubnet2/RouteTable": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "VpcPrivateSubnet2RouteTableA678073B"
+    }
+  ],
+  "/OmInsightsNetwork-prod/Vpc/PrivateSubnet2/RouteTableAssociation": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "VpcPrivateSubnet2RouteTableAssociationA89CAD56"
+    }
+  ],
+  "/OmInsightsNetwork-prod/Vpc/DataSubnet1/Subnet": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "VpcDataSubnet1Subnet8E3CA4ED"
+    }
+  ],
+  "/OmInsightsNetwork-prod/Vpc/DataSubnet1/RouteTable": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "VpcDataSubnet1RouteTable8A39B5EF"
+    }
+  ],
+  "/OmInsightsNetwork-prod/Vpc/DataSubnet1/RouteTableAssociation": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "VpcDataSubnet1RouteTableAssociationCD7515ED"
+    }
+  ],
+  "/OmInsightsNetwork-prod/Vpc/DataSubnet2/Subnet": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "VpcDataSubnet2Subnet25D1B0F6"
+    }
+  ],
+  "/OmInsightsNetwork-prod/Vpc/DataSubnet2/RouteTable": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "VpcDataSubnet2RouteTableB4F85DDC"
+    }
+  ],
+  "/OmInsightsNetwork-prod/Vpc/DataSubnet2/RouteTableAssociation": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "VpcDataSubnet2RouteTableAssociationF6BF0EC9"
+    }
+  ],
+  "/OmInsightsNetwork-prod/Vpc/S3Endpoint/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "VpcS3Endpoint4A3DE4B5"
+    }
+  ]
+}

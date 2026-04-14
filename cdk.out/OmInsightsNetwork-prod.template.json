@@ -1,0 +1,1509 @@
+{
+ "Resources": {
+  "Vpc8378EB38": {
+   "Type": "AWS::EC2::VPC",
+   "Properties": {
+    "CidrBlock": "10.0.0.0/16",
+    "EnableDnsHostnames": true,
+    "EnableDnsSupport": true,
+    "InstanceTenancy": "default",
+    "Tags": [
+     {
+      "Key": "environment",
+      "Value": "prod"
+     },
+     {
+      "Key": "Name",
+      "Value": "OmInsightsNetwork-prod/Vpc"
+     },
+     {
+      "Key": "project",
+      "Value": "ominsights"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsNetwork-prod/Vpc/Resource",
+    "cdk_nag": {
+     "rules_to_suppress": [
+      {
+       "reason": "VPC Flow Logs deferred to P0B observability stack",
+       "id": "AwsSolutions-VPC7"
+      }
+     ]
+    }
+   }
+  },
+  "VpcPublicSubnet1Subnet5C2D37C4": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": {
+     "Fn::Select": [
+      0,
+      {
+       "Fn::GetAZs": ""
+      }
+     ]
+    },
+    "CidrBlock": "10.0.0.0/24",
+    "MapPublicIpOnLaunch": true,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Public"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Public"
+     },
+     {
+      "Key": "environment",
+      "Value": "prod"
+     },
+     {
+      "Key": "Name",
+      "Value": "OmInsightsNetwork-prod/Vpc/PublicSubnet1"
+     },
+     {
+      "Key": "project",
+      "Value": "ominsights"
+     }
+    ],
+    "VpcId": {
+     "Ref": "Vpc8378EB38"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsNetwork-prod/Vpc/PublicSubnet1/Subnet",
+    "cdk_nag": {
+     "rules_to_suppress": [
+      {
+       "reason": "VPC Flow Logs deferred to P0B observability stack",
+       "id": "AwsSolutions-VPC7"
+      }
+     ]
+    }
+   }
+  },
+  "VpcPublicSubnet1RouteTable6C95E38E": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "environment",
+      "Value": "prod"
+     },
+     {
+      "Key": "Name",
+      "Value": "OmInsightsNetwork-prod/Vpc/PublicSubnet1"
+     },
+     {
+      "Key": "project",
+      "Value": "ominsights"
+     }
+    ],
+    "VpcId": {
+     "Ref": "Vpc8378EB38"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsNetwork-prod/Vpc/PublicSubnet1/RouteTable",
+    "cdk_nag": {
+     "rules_to_suppress": [
+      {
+       "reason": "VPC Flow Logs deferred to P0B observability stack",
+       "id": "AwsSolutions-VPC7"
+      }
+     ]
+    }
+   }
+  },
+  "VpcPublicSubnet1RouteTableAssociation97140677": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "VpcPublicSubnet1RouteTable6C95E38E"
+    },
+    "SubnetId": {
+     "Ref": "VpcPublicSubnet1Subnet5C2D37C4"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsNetwork-prod/Vpc/PublicSubnet1/RouteTableAssociation",
+    "cdk_nag": {
+     "rules_to_suppress": [
+      {
+       "reason": "VPC Flow Logs deferred to P0B observability stack",
+       "id": "AwsSolutions-VPC7"
+      }
+     ]
+    }
+   }
+  },
+  "VpcPublicSubnet1DefaultRoute3DA9E72A": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "GatewayId": {
+     "Ref": "VpcIGWD7BA715C"
+    },
+    "RouteTableId": {
+     "Ref": "VpcPublicSubnet1RouteTable6C95E38E"
+    }
+   },
+   "DependsOn": [
+    "VpcVPCGWBF912B6E"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsNetwork-prod/Vpc/PublicSubnet1/DefaultRoute",
+    "cdk_nag": {
+     "rules_to_suppress": [
+      {
+       "reason": "VPC Flow Logs deferred to P0B observability stack",
+       "id": "AwsSolutions-VPC7"
+      }
+     ]
+    }
+   }
+  },
+  "VpcPublicSubnet2Subnet691E08A3": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": {
+     "Fn::Select": [
+      1,
+      {
+       "Fn::GetAZs": ""
+      }
+     ]
+    },
+    "CidrBlock": "10.0.1.0/24",
+    "MapPublicIpOnLaunch": true,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Public"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Public"
+     },
+     {
+      "Key": "environment",
+      "Value": "prod"
+     },
+     {
+      "Key": "Name",
+      "Value": "OmInsightsNetwork-prod/Vpc/PublicSubnet2"
+     },
+     {
+      "Key": "project",
+      "Value": "ominsights"
+     }
+    ],
+    "VpcId": {
+     "Ref": "Vpc8378EB38"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsNetwork-prod/Vpc/PublicSubnet2/Subnet",
+    "cdk_nag": {
+     "rules_to_suppress": [
+      {
+       "reason": "VPC Flow Logs deferred to P0B observability stack",
+       "id": "AwsSolutions-VPC7"
+      }
+     ]
+    }
+   }
+  },
+  "VpcPublicSubnet2RouteTable94F7E489": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "environment",
+      "Value": "prod"
+     },
+     {
+      "Key": "Name",
+      "Value": "OmInsightsNetwork-prod/Vpc/PublicSubnet2"
+     },
+     {
+      "Key": "project",
+      "Value": "ominsights"
+     }
+    ],
+    "VpcId": {
+     "Ref": "Vpc8378EB38"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsNetwork-prod/Vpc/PublicSubnet2/RouteTable",
+    "cdk_nag": {
+     "rules_to_suppress": [
+      {
+       "reason": "VPC Flow Logs deferred to P0B observability stack",
+       "id": "AwsSolutions-VPC7"
+      }
+     ]
+    }
+   }
+  },
+  "VpcPublicSubnet2RouteTableAssociationDD5762D8": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "VpcPublicSubnet2RouteTable94F7E489"
+    },
+    "SubnetId": {
+     "Ref": "VpcPublicSubnet2Subnet691E08A3"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsNetwork-prod/Vpc/PublicSubnet2/RouteTableAssociation",
+    "cdk_nag": {
+     "rules_to_suppress": [
+      {
+       "reason": "VPC Flow Logs deferred to P0B observability stack",
+       "id": "AwsSolutions-VPC7"
+      }
+     ]
+    }
+   }
+  },
+  "VpcPublicSubnet2DefaultRoute97F91067": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "GatewayId": {
+     "Ref": "VpcIGWD7BA715C"
+    },
+    "RouteTableId": {
+     "Ref": "VpcPublicSubnet2RouteTable94F7E489"
+    }
+   },
+   "DependsOn": [
+    "VpcVPCGWBF912B6E"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsNetwork-prod/Vpc/PublicSubnet2/DefaultRoute",
+    "cdk_nag": {
+     "rules_to_suppress": [
+      {
+       "reason": "VPC Flow Logs deferred to P0B observability stack",
+       "id": "AwsSolutions-VPC7"
+      }
+     ]
+    }
+   }
+  },
+  "VpcPrivateSubnet1Subnet536B997A": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": {
+     "Fn::Select": [
+      0,
+      {
+       "Fn::GetAZs": ""
+      }
+     ]
+    },
+    "CidrBlock": "10.0.2.0/24",
+    "MapPublicIpOnLaunch": false,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Private"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Private"
+     },
+     {
+      "Key": "environment",
+      "Value": "prod"
+     },
+     {
+      "Key": "Name",
+      "Value": "OmInsightsNetwork-prod/Vpc/PrivateSubnet1"
+     },
+     {
+      "Key": "project",
+      "Value": "ominsights"
+     }
+    ],
+    "VpcId": {
+     "Ref": "Vpc8378EB38"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsNetwork-prod/Vpc/PrivateSubnet1/Subnet",
+    "cdk_nag": {
+     "rules_to_suppress": [
+      {
+       "reason": "VPC Flow Logs deferred to P0B observability stack",
+       "id": "AwsSolutions-VPC7"
+      }
+     ]
+    }
+   }
+  },
+  "VpcPrivateSubnet1RouteTableB2C5B500": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "environment",
+      "Value": "prod"
+     },
+     {
+      "Key": "Name",
+      "Value": "OmInsightsNetwork-prod/Vpc/PrivateSubnet1"
+     },
+     {
+      "Key": "project",
+      "Value": "ominsights"
+     }
+    ],
+    "VpcId": {
+     "Ref": "Vpc8378EB38"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsNetwork-prod/Vpc/PrivateSubnet1/RouteTable",
+    "cdk_nag": {
+     "rules_to_suppress": [
+      {
+       "reason": "VPC Flow Logs deferred to P0B observability stack",
+       "id": "AwsSolutions-VPC7"
+      }
+     ]
+    }
+   }
+  },
+  "VpcPrivateSubnet1RouteTableAssociation70C59FA6": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "VpcPrivateSubnet1RouteTableB2C5B500"
+    },
+    "SubnetId": {
+     "Ref": "VpcPrivateSubnet1Subnet536B997A"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsNetwork-prod/Vpc/PrivateSubnet1/RouteTableAssociation",
+    "cdk_nag": {
+     "rules_to_suppress": [
+      {
+       "reason": "VPC Flow Logs deferred to P0B observability stack",
+       "id": "AwsSolutions-VPC7"
+      }
+     ]
+    }
+   }
+  },
+  "VpcPrivateSubnet2Subnet3788AAA1": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": {
+     "Fn::Select": [
+      1,
+      {
+       "Fn::GetAZs": ""
+      }
+     ]
+    },
+    "CidrBlock": "10.0.3.0/24",
+    "MapPublicIpOnLaunch": false,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Private"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Private"
+     },
+     {
+      "Key": "environment",
+      "Value": "prod"
+     },
+     {
+      "Key": "Name",
+      "Value": "OmInsightsNetwork-prod/Vpc/PrivateSubnet2"
+     },
+     {
+      "Key": "project",
+      "Value": "ominsights"
+     }
+    ],
+    "VpcId": {
+     "Ref": "Vpc8378EB38"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsNetwork-prod/Vpc/PrivateSubnet2/Subnet",
+    "cdk_nag": {
+     "rules_to_suppress": [
+      {
+       "reason": "VPC Flow Logs deferred to P0B observability stack",
+       "id": "AwsSolutions-VPC7"
+      }
+     ]
+    }
+   }
+  },
+  "VpcPrivateSubnet2RouteTableA678073B": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "environment",
+      "Value": "prod"
+     },
+     {
+      "Key": "Name",
+      "Value": "OmInsightsNetwork-prod/Vpc/PrivateSubnet2"
+     },
+     {
+      "Key": "project",
+      "Value": "ominsights"
+     }
+    ],
+    "VpcId": {
+     "Ref": "Vpc8378EB38"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsNetwork-prod/Vpc/PrivateSubnet2/RouteTable",
+    "cdk_nag": {
+     "rules_to_suppress": [
+      {
+       "reason": "VPC Flow Logs deferred to P0B observability stack",
+       "id": "AwsSolutions-VPC7"
+      }
+     ]
+    }
+   }
+  },
+  "VpcPrivateSubnet2RouteTableAssociationA89CAD56": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "VpcPrivateSubnet2RouteTableA678073B"
+    },
+    "SubnetId": {
+     "Ref": "VpcPrivateSubnet2Subnet3788AAA1"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsNetwork-prod/Vpc/PrivateSubnet2/RouteTableAssociation",
+    "cdk_nag": {
+     "rules_to_suppress": [
+      {
+       "reason": "VPC Flow Logs deferred to P0B observability stack",
+       "id": "AwsSolutions-VPC7"
+      }
+     ]
+    }
+   }
+  },
+  "VpcDataSubnet1Subnet8E3CA4ED": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": {
+     "Fn::Select": [
+      0,
+      {
+       "Fn::GetAZs": ""
+      }
+     ]
+    },
+    "CidrBlock": "10.0.4.0/24",
+    "MapPublicIpOnLaunch": false,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Data"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Isolated"
+     },
+     {
+      "Key": "environment",
+      "Value": "prod"
+     },
+     {
+      "Key": "Name",
+      "Value": "OmInsightsNetwork-prod/Vpc/DataSubnet1"
+     },
+     {
+      "Key": "project",
+      "Value": "ominsights"
+     }
+    ],
+    "VpcId": {
+     "Ref": "Vpc8378EB38"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsNetwork-prod/Vpc/DataSubnet1/Subnet",
+    "cdk_nag": {
+     "rules_to_suppress": [
+      {
+       "reason": "VPC Flow Logs deferred to P0B observability stack",
+       "id": "AwsSolutions-VPC7"
+      }
+     ]
+    }
+   }
+  },
+  "VpcDataSubnet1RouteTable8A39B5EF": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "environment",
+      "Value": "prod"
+     },
+     {
+      "Key": "Name",
+      "Value": "OmInsightsNetwork-prod/Vpc/DataSubnet1"
+     },
+     {
+      "Key": "project",
+      "Value": "ominsights"
+     }
+    ],
+    "VpcId": {
+     "Ref": "Vpc8378EB38"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsNetwork-prod/Vpc/DataSubnet1/RouteTable",
+    "cdk_nag": {
+     "rules_to_suppress": [
+      {
+       "reason": "VPC Flow Logs deferred to P0B observability stack",
+       "id": "AwsSolutions-VPC7"
+      }
+     ]
+    }
+   }
+  },
+  "VpcDataSubnet1RouteTableAssociationCD7515ED": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "VpcDataSubnet1RouteTable8A39B5EF"
+    },
+    "SubnetId": {
+     "Ref": "VpcDataSubnet1Subnet8E3CA4ED"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsNetwork-prod/Vpc/DataSubnet1/RouteTableAssociation",
+    "cdk_nag": {
+     "rules_to_suppress": [
+      {
+       "reason": "VPC Flow Logs deferred to P0B observability stack",
+       "id": "AwsSolutions-VPC7"
+      }
+     ]
+    }
+   }
+  },
+  "VpcDataSubnet2Subnet25D1B0F6": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": {
+     "Fn::Select": [
+      1,
+      {
+       "Fn::GetAZs": ""
+      }
+     ]
+    },
+    "CidrBlock": "10.0.5.0/24",
+    "MapPublicIpOnLaunch": false,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Data"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Isolated"
+     },
+     {
+      "Key": "environment",
+      "Value": "prod"
+     },
+     {
+      "Key": "Name",
+      "Value": "OmInsightsNetwork-prod/Vpc/DataSubnet2"
+     },
+     {
+      "Key": "project",
+      "Value": "ominsights"
+     }
+    ],
+    "VpcId": {
+     "Ref": "Vpc8378EB38"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsNetwork-prod/Vpc/DataSubnet2/Subnet",
+    "cdk_nag": {
+     "rules_to_suppress": [
+      {
+       "reason": "VPC Flow Logs deferred to P0B observability stack",
+       "id": "AwsSolutions-VPC7"
+      }
+     ]
+    }
+   }
+  },
+  "VpcDataSubnet2RouteTableB4F85DDC": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "environment",
+      "Value": "prod"
+     },
+     {
+      "Key": "Name",
+      "Value": "OmInsightsNetwork-prod/Vpc/DataSubnet2"
+     },
+     {
+      "Key": "project",
+      "Value": "ominsights"
+     }
+    ],
+    "VpcId": {
+     "Ref": "Vpc8378EB38"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsNetwork-prod/Vpc/DataSubnet2/RouteTable",
+    "cdk_nag": {
+     "rules_to_suppress": [
+      {
+       "reason": "VPC Flow Logs deferred to P0B observability stack",
+       "id": "AwsSolutions-VPC7"
+      }
+     ]
+    }
+   }
+  },
+  "VpcDataSubnet2RouteTableAssociationF6BF0EC9": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "VpcDataSubnet2RouteTableB4F85DDC"
+    },
+    "SubnetId": {
+     "Ref": "VpcDataSubnet2Subnet25D1B0F6"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsNetwork-prod/Vpc/DataSubnet2/RouteTableAssociation",
+    "cdk_nag": {
+     "rules_to_suppress": [
+      {
+       "reason": "VPC Flow Logs deferred to P0B observability stack",
+       "id": "AwsSolutions-VPC7"
+      }
+     ]
+    }
+   }
+  },
+  "VpcIGWD7BA715C": {
+   "Type": "AWS::EC2::InternetGateway",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "environment",
+      "Value": "prod"
+     },
+     {
+      "Key": "Name",
+      "Value": "OmInsightsNetwork-prod/Vpc"
+     },
+     {
+      "Key": "project",
+      "Value": "ominsights"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsNetwork-prod/Vpc/IGW",
+    "cdk_nag": {
+     "rules_to_suppress": [
+      {
+       "reason": "VPC Flow Logs deferred to P0B observability stack",
+       "id": "AwsSolutions-VPC7"
+      }
+     ]
+    }
+   }
+  },
+  "VpcVPCGWBF912B6E": {
+   "Type": "AWS::EC2::VPCGatewayAttachment",
+   "Properties": {
+    "InternetGatewayId": {
+     "Ref": "VpcIGWD7BA715C"
+    },
+    "VpcId": {
+     "Ref": "Vpc8378EB38"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsNetwork-prod/Vpc/VPCGW",
+    "cdk_nag": {
+     "rules_to_suppress": [
+      {
+       "reason": "VPC Flow Logs deferred to P0B observability stack",
+       "id": "AwsSolutions-VPC7"
+      }
+     ]
+    }
+   }
+  },
+  "VpcS3Endpoint4A3DE4B5": {
+   "Type": "AWS::EC2::VPCEndpoint",
+   "Properties": {
+    "RouteTableIds": [
+     {
+      "Ref": "VpcPrivateSubnet1RouteTableB2C5B500"
+     },
+     {
+      "Ref": "VpcPrivateSubnet2RouteTableA678073B"
+     },
+     {
+      "Ref": "VpcPublicSubnet1RouteTable6C95E38E"
+     },
+     {
+      "Ref": "VpcPublicSubnet2RouteTable94F7E489"
+     },
+     {
+      "Ref": "VpcDataSubnet1RouteTable8A39B5EF"
+     },
+     {
+      "Ref": "VpcDataSubnet2RouteTableB4F85DDC"
+     }
+    ],
+    "ServiceName": {
+     "Fn::Join": [
+      "",
+      [
+       "com.amazonaws.",
+       {
+        "Ref": "AWS::Region"
+       },
+       ".s3"
+      ]
+     ]
+    },
+    "Tags": [
+     {
+      "Key": "environment",
+      "Value": "prod"
+     },
+     {
+      "Key": "Name",
+      "Value": "OmInsightsNetwork-prod/Vpc"
+     },
+     {
+      "Key": "project",
+      "Value": "ominsights"
+     }
+    ],
+    "VpcEndpointType": "Gateway",
+    "VpcId": {
+     "Ref": "Vpc8378EB38"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsNetwork-prod/Vpc/S3Endpoint/Resource",
+    "cdk_nag": {
+     "rules_to_suppress": [
+      {
+       "reason": "VPC Flow Logs deferred to P0B observability stack",
+       "id": "AwsSolutions-VPC7"
+      }
+     ]
+    }
+   }
+  },
+  "SgAlbEA3AC417": {
+   "Type": "AWS::EC2::SecurityGroup",
+   "Properties": {
+    "GroupDescription": "ALB - inbound 80/443 from VPC for API GW VPC link",
+    "SecurityGroupEgress": [
+     {
+      "CidrIp": "0.0.0.0/0",
+      "Description": "Allow all outbound traffic by default",
+      "IpProtocol": "-1"
+     }
+    ],
+    "SecurityGroupIngress": [
+     {
+      "CidrIp": "10.0.0.0/16",
+      "Description": "HTTP from within VPC",
+      "FromPort": 80,
+      "IpProtocol": "tcp",
+      "ToPort": 80
+     },
+     {
+      "CidrIp": "10.0.0.0/16",
+      "Description": "HTTPS from within VPC",
+      "FromPort": 443,
+      "IpProtocol": "tcp",
+      "ToPort": 443
+     }
+    ],
+    "Tags": [
+     {
+      "Key": "environment",
+      "Value": "prod"
+     },
+     {
+      "Key": "project",
+      "Value": "ominsights"
+     }
+    ],
+    "VpcId": {
+     "Ref": "Vpc8378EB38"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsNetwork-prod/SgAlb/Resource"
+   }
+  },
+  "SgLambda8961DF47": {
+   "Type": "AWS::EC2::SecurityGroup",
+   "Properties": {
+    "GroupDescription": "Lambda - outbound only, no inbound",
+    "SecurityGroupEgress": [
+     {
+      "CidrIp": "0.0.0.0/0",
+      "Description": "Allow all outbound traffic by default",
+      "IpProtocol": "-1"
+     }
+    ],
+    "Tags": [
+     {
+      "Key": "environment",
+      "Value": "prod"
+     },
+     {
+      "Key": "project",
+      "Value": "ominsights"
+     }
+    ],
+    "VpcId": {
+     "Ref": "Vpc8378EB38"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsNetwork-prod/SgLambda/Resource"
+   }
+  },
+  "SgEcsTasks5193F63D": {
+   "Type": "AWS::EC2::SecurityGroup",
+   "Properties": {
+    "GroupDescription": "ECS tasks - inbound 8000-8003 from ALB and Lambda",
+    "SecurityGroupEgress": [
+     {
+      "CidrIp": "0.0.0.0/0",
+      "Description": "Allow all outbound traffic by default",
+      "IpProtocol": "-1"
+     }
+    ],
+    "Tags": [
+     {
+      "Key": "environment",
+      "Value": "prod"
+     },
+     {
+      "Key": "project",
+      "Value": "ominsights"
+     }
+    ],
+    "VpcId": {
+     "Ref": "Vpc8378EB38"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsNetwork-prod/SgEcsTasks/Resource"
+   }
+  },
+  "SgEcsTasksfromOmInsightsNetworkprodSgAlb9501DEDB800080037966D6E1": {
+   "Type": "AWS::EC2::SecurityGroupIngress",
+   "Properties": {
+    "Description": "ALB to ECS tasks",
+    "FromPort": 8000,
+    "GroupId": {
+     "Fn::GetAtt": [
+      "SgEcsTasks5193F63D",
+      "GroupId"
+     ]
+    },
+    "IpProtocol": "tcp",
+    "SourceSecurityGroupId": {
+     "Fn::GetAtt": [
+      "SgAlbEA3AC417",
+      "GroupId"
+     ]
+    },
+    "ToPort": 8003
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsNetwork-prod/SgEcsTasks/from OmInsightsNetworkprodSgAlb9501DEDB:8000-8003"
+   }
+  },
+  "SgEcsTasksfromOmInsightsNetworkprodSgLambdaF62ADC2E800080039BD36952": {
+   "Type": "AWS::EC2::SecurityGroupIngress",
+   "Properties": {
+    "Description": "Lambda to ECS tasks",
+    "FromPort": 8000,
+    "GroupId": {
+     "Fn::GetAtt": [
+      "SgEcsTasks5193F63D",
+      "GroupId"
+     ]
+    },
+    "IpProtocol": "tcp",
+    "SourceSecurityGroupId": {
+     "Fn::GetAtt": [
+      "SgLambda8961DF47",
+      "GroupId"
+     ]
+    },
+    "ToPort": 8003
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsNetwork-prod/SgEcsTasks/from OmInsightsNetworkprodSgLambdaF62ADC2E:8000-8003"
+   }
+  },
+  "SgElasticacheCDA5FB27": {
+   "Type": "AWS::EC2::SecurityGroup",
+   "Properties": {
+    "GroupDescription": "ElastiCache - inbound 6379 from ECS and Lambda",
+    "SecurityGroupEgress": [
+     {
+      "CidrIp": "0.0.0.0/0",
+      "Description": "Allow all outbound traffic by default",
+      "IpProtocol": "-1"
+     }
+    ],
+    "Tags": [
+     {
+      "Key": "environment",
+      "Value": "prod"
+     },
+     {
+      "Key": "project",
+      "Value": "ominsights"
+     }
+    ],
+    "VpcId": {
+     "Ref": "Vpc8378EB38"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsNetwork-prod/SgElasticache/Resource"
+   }
+  },
+  "SgElasticachefromOmInsightsNetworkprodSgEcsTasks5A57378463799DBEB8DA": {
+   "Type": "AWS::EC2::SecurityGroupIngress",
+   "Properties": {
+    "Description": "ECS to Redis",
+    "FromPort": 6379,
+    "GroupId": {
+     "Fn::GetAtt": [
+      "SgElasticacheCDA5FB27",
+      "GroupId"
+     ]
+    },
+    "IpProtocol": "tcp",
+    "SourceSecurityGroupId": {
+     "Fn::GetAtt": [
+      "SgEcsTasks5193F63D",
+      "GroupId"
+     ]
+    },
+    "ToPort": 6379
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsNetwork-prod/SgElasticache/from OmInsightsNetworkprodSgEcsTasks5A573784:6379"
+   }
+  },
+  "SgElasticachefromOmInsightsNetworkprodSgLambdaF62ADC2E63792E2323C3": {
+   "Type": "AWS::EC2::SecurityGroupIngress",
+   "Properties": {
+    "Description": "Lambda to Redis",
+    "FromPort": 6379,
+    "GroupId": {
+     "Fn::GetAtt": [
+      "SgElasticacheCDA5FB27",
+      "GroupId"
+     ]
+    },
+    "IpProtocol": "tcp",
+    "SourceSecurityGroupId": {
+     "Fn::GetAtt": [
+      "SgLambda8961DF47",
+      "GroupId"
+     ]
+    },
+    "ToPort": 6379
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsNetwork-prod/SgElasticache/from OmInsightsNetworkprodSgLambdaF62ADC2E:6379"
+   }
+  },
+  "CloudMapA6191F34": {
+   "Type": "AWS::ServiceDiscovery::PrivateDnsNamespace",
+   "Properties": {
+    "Description": "OmInsights private service discovery",
+    "Name": "ominsights.local",
+    "Tags": [
+     {
+      "Key": "environment",
+      "Value": "prod"
+     },
+     {
+      "Key": "project",
+      "Value": "ominsights"
+     }
+    ],
+    "Vpc": {
+     "Ref": "Vpc8378EB38"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsNetwork-prod/CloudMap/Resource"
+   }
+  },
+  "SsmVpcIdE4E9FD26": {
+   "Type": "AWS::SSM::Parameter",
+   "Properties": {
+    "Name": "/ominsights/prod/infra/vpc-id",
+    "Tags": {
+     "environment": "prod",
+     "project": "ominsights"
+    },
+    "Type": "String",
+    "Value": {
+     "Ref": "Vpc8378EB38"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsNetwork-prod/SsmVpcId/Resource"
+   }
+  },
+  "SsmPrivateSubnetIds0652F468": {
+   "Type": "AWS::SSM::Parameter",
+   "Properties": {
+    "Name": "/ominsights/prod/infra/private-subnet-ids",
+    "Tags": {
+     "environment": "prod",
+     "project": "ominsights"
+    },
+    "Type": "String",
+    "Value": {
+     "Fn::Join": [
+      "",
+      [
+       {
+        "Ref": "VpcPrivateSubnet1Subnet536B997A"
+       },
+       ",",
+       {
+        "Ref": "VpcPrivateSubnet2Subnet3788AAA1"
+       }
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsNetwork-prod/SsmPrivateSubnetIds/Resource"
+   }
+  },
+  "SsmAlbSgId040953E6": {
+   "Type": "AWS::SSM::Parameter",
+   "Properties": {
+    "Name": "/ominsights/prod/infra/alb-sg-id",
+    "Tags": {
+     "environment": "prod",
+     "project": "ominsights"
+    },
+    "Type": "String",
+    "Value": {
+     "Fn::GetAtt": [
+      "SgAlbEA3AC417",
+      "GroupId"
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsNetwork-prod/SsmAlbSgId/Resource"
+   }
+  },
+  "SsmEcsSgId045757D2": {
+   "Type": "AWS::SSM::Parameter",
+   "Properties": {
+    "Name": "/ominsights/prod/infra/ecs-sg-id",
+    "Tags": {
+     "environment": "prod",
+     "project": "ominsights"
+    },
+    "Type": "String",
+    "Value": {
+     "Fn::GetAtt": [
+      "SgEcsTasks5193F63D",
+      "GroupId"
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsNetwork-prod/SsmEcsSgId/Resource"
+   }
+  },
+  "SsmLambdaSgIdA7F48285": {
+   "Type": "AWS::SSM::Parameter",
+   "Properties": {
+    "Name": "/ominsights/prod/infra/lambda-sg-id",
+    "Tags": {
+     "environment": "prod",
+     "project": "ominsights"
+    },
+    "Type": "String",
+    "Value": {
+     "Fn::GetAtt": [
+      "SgLambda8961DF47",
+      "GroupId"
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsNetwork-prod/SsmLambdaSgId/Resource"
+   }
+  },
+  "SsmElasticacheSgId7C257EB2": {
+   "Type": "AWS::SSM::Parameter",
+   "Properties": {
+    "Name": "/ominsights/prod/infra/elasticache-sg-id",
+    "Tags": {
+     "environment": "prod",
+     "project": "ominsights"
+    },
+    "Type": "String",
+    "Value": {
+     "Fn::GetAtt": [
+      "SgElasticacheCDA5FB27",
+      "GroupId"
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsNetwork-prod/SsmElasticacheSgId/Resource"
+   }
+  },
+  "SsmCloudMapNamespaceIdBC39D81B": {
+   "Type": "AWS::SSM::Parameter",
+   "Properties": {
+    "Name": "/ominsights/prod/infra/cloudmap-namespace-id",
+    "Tags": {
+     "environment": "prod",
+     "project": "ominsights"
+    },
+    "Type": "String",
+    "Value": {
+     "Fn::GetAtt": [
+      "CloudMapA6191F34",
+      "Id"
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsNetwork-prod/SsmCloudMapNamespaceId/Resource"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/32QMU/DQAyFf0v3y0EDA4xVQVUXiFLUFTlX05omvtPZ1yqK8t9R09AsiMl+n57sZ+c2f3yy9zM4S+Z2x6ymynYbBXc0cJbPDl1uu21wZvnF22JpilTV5DapYtQLm7rSJ8UPqGqc+MQWIt4RKHm+mU0R6QSK04w1K0ZGXYHiGdpx6agWquAODbKakWyDe+Vd8MQ6Wm9ygy5F0nYVfQpDoH/BmvcRRXojGE/kcEfi/Alja7sx5AvLGzQoAdxw4B+4NyLN5XuReF9AhAYV42D+FX1vShSf4nXIe9KQtDdFqwfPdw92PrfPs28hymJipQZtea0/Z2FSP6gBAAA="
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsNetwork-prod/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "VpcId": {
+   "Value": {
+    "Ref": "Vpc8378EB38"
+   },
+   "Export": {
+    "Name": "ominsights-prod-vpc-id"
+   }
+  },
+  "PublicSubnet0": {
+   "Value": {
+    "Ref": "VpcPublicSubnet1Subnet5C2D37C4"
+   },
+   "Export": {
+    "Name": "ominsights-prod-public-subnet-0"
+   }
+  },
+  "PublicSubnet1": {
+   "Value": {
+    "Ref": "VpcPublicSubnet2Subnet691E08A3"
+   },
+   "Export": {
+    "Name": "ominsights-prod-public-subnet-1"
+   }
+  },
+  "PrivateSubnet0": {
+   "Value": {
+    "Ref": "VpcPrivateSubnet1Subnet536B997A"
+   },
+   "Export": {
+    "Name": "ominsights-prod-private-subnet-0"
+   }
+  },
+  "PrivateSubnet1": {
+   "Value": {
+    "Ref": "VpcPrivateSubnet2Subnet3788AAA1"
+   },
+   "Export": {
+    "Name": "ominsights-prod-private-subnet-1"
+   }
+  },
+  "DataSubnet0": {
+   "Value": {
+    "Ref": "VpcDataSubnet1Subnet8E3CA4ED"
+   },
+   "Export": {
+    "Name": "ominsights-prod-data-subnet-0"
+   }
+  },
+  "DataSubnet1": {
+   "Value": {
+    "Ref": "VpcDataSubnet2Subnet25D1B0F6"
+   },
+   "Export": {
+    "Name": "ominsights-prod-data-subnet-1"
+   }
+  },
+  "AlbSgId": {
+   "Value": {
+    "Fn::GetAtt": [
+     "SgAlbEA3AC417",
+     "GroupId"
+    ]
+   },
+   "Export": {
+    "Name": "ominsights-prod-alb-sg-id"
+   }
+  },
+  "EcsSgId": {
+   "Value": {
+    "Fn::GetAtt": [
+     "SgEcsTasks5193F63D",
+     "GroupId"
+    ]
+   },
+   "Export": {
+    "Name": "ominsights-prod-ecs-sg-id"
+   }
+  },
+  "LambdaSgId": {
+   "Value": {
+    "Fn::GetAtt": [
+     "SgLambda8961DF47",
+     "GroupId"
+    ]
+   },
+   "Export": {
+    "Name": "ominsights-prod-lambda-sg-id"
+   }
+  },
+  "ElasticacheSgId": {
+   "Value": {
+    "Fn::GetAtt": [
+     "SgElasticacheCDA5FB27",
+     "GroupId"
+    ]
+   },
+   "Export": {
+    "Name": "ominsights-prod-elasticache-sg-id"
+   }
+  },
+  "CloudMapNamespaceId": {
+   "Value": {
+    "Fn::GetAtt": [
+     "CloudMapA6191F34",
+     "Id"
+    ]
+   },
+   "Export": {
+    "Name": "ominsights-prod-cloudmap-namespace-id"
+   }
+  },
+  "ExportsOutputRefVpcPublicSubnet1Subnet5C2D37C4FFA2B456": {
+   "Value": {
+    "Ref": "VpcPublicSubnet1Subnet5C2D37C4"
+   },
+   "Export": {
+    "Name": "OmInsightsNetwork-prod:ExportsOutputRefVpcPublicSubnet1Subnet5C2D37C4FFA2B456"
+   }
+  },
+  "ExportsOutputRefVpcPrivateSubnet1RouteTableB2C5B500BF514E65": {
+   "Value": {
+    "Ref": "VpcPrivateSubnet1RouteTableB2C5B500"
+   },
+   "Export": {
+    "Name": "OmInsightsNetwork-prod:ExportsOutputRefVpcPrivateSubnet1RouteTableB2C5B500BF514E65"
+   }
+  },
+  "ExportsOutputRefVpcPrivateSubnet2RouteTableA678073BD080831A": {
+   "Value": {
+    "Ref": "VpcPrivateSubnet2RouteTableA678073B"
+   },
+   "Export": {
+    "Name": "OmInsightsNetwork-prod:ExportsOutputRefVpcPrivateSubnet2RouteTableA678073BD080831A"
+   }
+  },
+  "ExportsOutputRefVpcDataSubnet1RouteTable8A39B5EF3DFD1AE3": {
+   "Value": {
+    "Ref": "VpcDataSubnet1RouteTable8A39B5EF"
+   },
+   "Export": {
+    "Name": "OmInsightsNetwork-prod:ExportsOutputRefVpcDataSubnet1RouteTable8A39B5EF3DFD1AE3"
+   }
+  },
+  "ExportsOutputRefVpcDataSubnet2RouteTableB4F85DDC3DE8C2B4": {
+   "Value": {
+    "Ref": "VpcDataSubnet2RouteTableB4F85DDC"
+   },
+   "Export": {
+    "Name": "OmInsightsNetwork-prod:ExportsOutputRefVpcDataSubnet2RouteTableB4F85DDC3DE8C2B4"
+   }
+  },
+  "ExportsOutputFnGetAttSgAlbEA3AC417GroupId6CDB1929": {
+   "Value": {
+    "Fn::GetAtt": [
+     "SgAlbEA3AC417",
+     "GroupId"
+    ]
+   },
+   "Export": {
+    "Name": "OmInsightsNetwork-prod:ExportsOutputFnGetAttSgAlbEA3AC417GroupId6CDB1929"
+   }
+  },
+  "ExportsOutputRefVpcPrivateSubnet1Subnet536B997AFD4CC940": {
+   "Value": {
+    "Ref": "VpcPrivateSubnet1Subnet536B997A"
+   },
+   "Export": {
+    "Name": "OmInsightsNetwork-prod:ExportsOutputRefVpcPrivateSubnet1Subnet536B997AFD4CC940"
+   }
+  },
+  "ExportsOutputRefVpcPrivateSubnet2Subnet3788AAA1380949A3": {
+   "Value": {
+    "Ref": "VpcPrivateSubnet2Subnet3788AAA1"
+   },
+   "Export": {
+    "Name": "OmInsightsNetwork-prod:ExportsOutputRefVpcPrivateSubnet2Subnet3788AAA1380949A3"
+   }
+  },
+  "ExportsOutputFnGetAttVpc8378EB38CidrBlock14DD2396": {
+   "Value": {
+    "Fn::GetAtt": [
+     "Vpc8378EB38",
+     "CidrBlock"
+    ]
+   },
+   "Export": {
+    "Name": "OmInsightsNetwork-prod:ExportsOutputFnGetAttVpc8378EB38CidrBlock14DD2396"
+   }
+  },
+  "ExportsOutputRefVpc8378EB38272D6E3A": {
+   "Value": {
+    "Ref": "Vpc8378EB38"
+   },
+   "Export": {
+    "Name": "OmInsightsNetwork-prod:ExportsOutputRefVpc8378EB38272D6E3A"
+   }
+  },
+  "ExportsOutputFnGetAttSgElasticacheCDA5FB27GroupId7E115050": {
+   "Value": {
+    "Fn::GetAtt": [
+     "SgElasticacheCDA5FB27",
+     "GroupId"
+    ]
+   },
+   "Export": {
+    "Name": "OmInsightsNetwork-prod:ExportsOutputFnGetAttSgElasticacheCDA5FB27GroupId7E115050"
+   }
+  },
+  "ExportsOutputRefVpcDataSubnet1Subnet8E3CA4EDBB6D2B2E": {
+   "Value": {
+    "Ref": "VpcDataSubnet1Subnet8E3CA4ED"
+   },
+   "Export": {
+    "Name": "OmInsightsNetwork-prod:ExportsOutputRefVpcDataSubnet1Subnet8E3CA4EDBB6D2B2E"
+   }
+  },
+  "ExportsOutputRefVpcDataSubnet2Subnet25D1B0F65BC21239": {
+   "Value": {
+    "Ref": "VpcDataSubnet2Subnet25D1B0F6"
+   },
+   "Export": {
+    "Name": "OmInsightsNetwork-prod:ExportsOutputRefVpcDataSubnet2Subnet25D1B0F65BC21239"
+   }
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}

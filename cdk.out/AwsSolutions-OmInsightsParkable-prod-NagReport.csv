@@ -1,0 +1,6 @@
+Rule ID,Resource ID,Compliance,Exception Reason,Rule Level,Rule Info
+"AwsSolutions-ELB2","OmInsightsParkable-prod/InternalAlb/Resource","Suppressed","ALB access logs deferred to P0B — internal ALB only","Error","The ELB does not have access logs enabled."
+"AwsSolutions-EC23","OmInsightsParkable-prod/SecretsManagerEndpoint/SecurityGroup/Resource","Suppressed","VPC CIDR is an intrinsic ref — cdk-nag cannot evaluate","Error","The Security Group allows for 0.0.0.0/0 or ::/0 inbound access."
+"AwsSolutions-EC27","OmInsightsParkable-prod/SecretsManagerEndpoint/SecurityGroup/Resource","Compliant","N/A","Error","The Security Group does not have a description."
+"AwsSolutions-EC23","OmInsightsParkable-prod/BedrockRuntimeEndpoint/SecurityGroup/Resource","Suppressed","VPC CIDR is an intrinsic ref — cdk-nag cannot evaluate","Error","The Security Group allows for 0.0.0.0/0 or ::/0 inbound access."
+"AwsSolutions-EC27","OmInsightsParkable-prod/BedrockRuntimeEndpoint/SecurityGroup/Resource","Compliant","N/A","Error","The Security Group does not have a description."

@@ -1,0 +1,179 @@
+{
+  "/OmInsightsParkable-prod": [
+    {
+      "type": "aws:cdk:stack-tags",
+      "data": [
+        {
+          "key": "environment",
+          "value": "prod"
+        },
+        {
+          "key": "project",
+          "value": "ominsights"
+        }
+      ]
+    }
+  ],
+  "/OmInsightsParkable-prod/NatEip": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "NatEip"
+    }
+  ],
+  "/OmInsightsParkable-prod/NatGateway": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "NatGateway"
+    }
+  ],
+  "/OmInsightsParkable-prod/PrivateNatRoute0": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "PrivateNatRoute0"
+    }
+  ],
+  "/OmInsightsParkable-prod/PrivateNatRoute1": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "PrivateNatRoute1"
+    }
+  ],
+  "/OmInsightsParkable-prod/DataNatRoute0": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "DataNatRoute0"
+    }
+  ],
+  "/OmInsightsParkable-prod/DataNatRoute1": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "DataNatRoute1"
+    }
+  ],
+  "/OmInsightsParkable-prod/Redis": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "Redis"
+    }
+  ],
+  "/OmInsightsParkable-prod/AlbArn": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "AlbArn"
+    }
+  ],
+  "/OmInsightsParkable-prod/AlbDnsName": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "AlbDnsName"
+    }
+  ],
+  "/OmInsightsParkable-prod/AlbListenerArn": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "AlbListenerArn"
+    }
+  ],
+  "/OmInsightsParkable-prod/ElastiCacheEndpoint": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "ElastiCacheEndpoint"
+    }
+  ],
+  "/OmInsightsParkable-prod/BootstrapVersion": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "BootstrapVersion"
+    }
+  ],
+  "/OmInsightsParkable-prod/CheckBootstrapVersion": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "CheckBootstrapVersion"
+    }
+  ],
+  "/OmInsightsParkable-prod/InternalAlb/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "InternalAlb58CEEAE8"
+    }
+  ],
+  "/OmInsightsParkable-prod/SecretsManagerEndpoint/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SecretsManagerEndpoint5E83C66B"
+    }
+  ],
+  "/OmInsightsParkable-prod/BedrockRuntimeEndpoint/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "BedrockRuntimeEndpointD9440E01"
+    }
+  ],
+  "/OmInsightsParkable-prod/SsmAlbArn/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SsmAlbArn18D7E760"
+    }
+  ],
+  "/OmInsightsParkable-prod/SsmAlbDns/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SsmAlbDnsBA7E4082"
+    }
+  ],
+  "/OmInsightsParkable-prod/SsmAlbListenerArn/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SsmAlbListenerArn3C740485"
+    }
+  ],
+  "/OmInsightsParkable-prod/SsmElasticacheEndpoint/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SsmElasticacheEndpoint342C2508"
+    }
+  ],
+  "/OmInsightsParkable-prod/SsmRedisEndpoint/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SsmRedisEndpoint72995158"
+    }
+  ],
+  "/OmInsightsParkable-prod/SsmRedisPort/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SsmRedisPort5411B58C"
+    }
+  ],
+  "/OmInsightsParkable-prod/CDKMetadata/Default": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "CDKMetadata"
+    }
+  ],
+  "/OmInsightsParkable-prod/Exports/Output{\"Ref\":\"InternalAlb58CEEAE8\"}": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "ExportsOutputRefInternalAlb58CEEAE8CAF1FAD0"
+    }
+  ],
+  "/OmInsightsParkable-prod/InternalAlb/HttpListener/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "InternalAlbHttpListener0AAACE8D"
+    }
+  ],
+  "/OmInsightsParkable-prod/SecretsManagerEndpoint/SecurityGroup/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SecretsManagerEndpointSecurityGroupEA7D8B27"
+    }
+  ],
+  "/OmInsightsParkable-prod/BedrockRuntimeEndpoint/SecurityGroup/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "BedrockRuntimeEndpointSecurityGroup3B399BDF"
+    }
+  ]
+}
