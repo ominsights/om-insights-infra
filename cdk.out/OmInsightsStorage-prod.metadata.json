@@ -1,0 +1,113 @@
+{
+  "/OmInsightsStorage-prod": [
+    {
+      "type": "aws:cdk:stack-tags",
+      "data": [
+        {
+          "key": "environment",
+          "value": "prod"
+        },
+        {
+          "key": "project",
+          "value": "ominsights"
+        }
+      ]
+    }
+  ],
+  "/OmInsightsStorage-prod/DocumentsBucketArn": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "DocumentsBucketArn"
+    }
+  ],
+  "/OmInsightsStorage-prod/DocumentsBucketName": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "DocumentsBucketName"
+    }
+  ],
+  "/OmInsightsStorage-prod/AssetsBucketArn": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "AssetsBucketArn"
+    }
+  ],
+  "/OmInsightsStorage-prod/AssetsBucketName": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "AssetsBucketName"
+    }
+  ],
+  "/OmInsightsStorage-prod/BootstrapVersion": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "BootstrapVersion"
+    }
+  ],
+  "/OmInsightsStorage-prod/CheckBootstrapVersion": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "CheckBootstrapVersion"
+    }
+  ],
+  "/OmInsightsStorage-prod/DocumentsBucket/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "DocumentsBucket9EC9DEB9"
+    }
+  ],
+  "/OmInsightsStorage-prod/AssetsBucket/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "AssetsBucket5CB76180"
+    }
+  ],
+  "/OmInsightsStorage-prod/SsmDocsBucketName/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SsmDocsBucketName222CC1A6"
+    }
+  ],
+  "/OmInsightsStorage-prod/SsmAssetsBucketName/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SsmAssetsBucketNameE0EE028F"
+    }
+  ],
+  "/OmInsightsStorage-prod/OmInsightsCdnprodDistributionOrigin17AE4FEFAS3Origin/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "OmInsightsCdnprodDistributionOrigin17AE4FEFAS3OriginFDE38B11"
+    }
+  ],
+  "/OmInsightsStorage-prod/CDKMetadata/Default": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "CDKMetadata"
+    }
+  ],
+  "/OmInsightsStorage-prod/Exports/Output{\"Fn::GetAtt\":[\"AssetsBucket5CB76180\",\"RegionalDomainName\"]}": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "ExportsOutputFnGetAttAssetsBucket5CB76180RegionalDomainName4B1968B9"
+    }
+  ],
+  "/OmInsightsStorage-prod/Exports/Output{\"Ref\":\"OmInsightsCdnprodDistributionOrigin17AE4FEFAS3OriginFDE38B11\"}": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "ExportsOutputRefOmInsightsCdnprodDistributionOrigin17AE4FEFAS3OriginFDE38B110767AB8A"
+    }
+  ],
+  "/OmInsightsStorage-prod/DocumentsBucket/Policy/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "DocumentsBucketPolicy1F991BD4"
+    }
+  ],
+  "/OmInsightsStorage-prod/AssetsBucket/Policy/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "AssetsBucketPolicyFFACF6C4"
+    }
+  ]
+}

@@ -1,0 +1,650 @@
+{
+ "Resources": {
+  "NatEip": {
+   "Type": "AWS::EC2::EIP",
+   "Properties": {
+    "Domain": "vpc",
+    "Tags": [
+     {
+      "Key": "environment",
+      "Value": "prod"
+     },
+     {
+      "Key": "project",
+      "Value": "ominsights"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsParkable-prod/NatEip"
+   }
+  },
+  "NatGateway": {
+   "Type": "AWS::EC2::NatGateway",
+   "Properties": {
+    "AllocationId": {
+     "Fn::GetAtt": [
+      "NatEip",
+      "AllocationId"
+     ]
+    },
+    "SubnetId": {
+     "Fn::ImportValue": "OmInsightsNetwork-prod:ExportsOutputRefVpcPublicSubnet1Subnet5C2D37C4FFA2B456"
+    },
+    "Tags": [
+     {
+      "Key": "environment",
+      "Value": "prod"
+     },
+     {
+      "Key": "project",
+      "Value": "ominsights"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsParkable-prod/NatGateway"
+   }
+  },
+  "PrivateNatRoute0": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "NatGatewayId": {
+     "Ref": "NatGateway"
+    },
+    "RouteTableId": {
+     "Fn::ImportValue": "OmInsightsNetwork-prod:ExportsOutputRefVpcPrivateSubnet1RouteTableB2C5B500BF514E65"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsParkable-prod/PrivateNatRoute0"
+   }
+  },
+  "PrivateNatRoute1": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "NatGatewayId": {
+     "Ref": "NatGateway"
+    },
+    "RouteTableId": {
+     "Fn::ImportValue": "OmInsightsNetwork-prod:ExportsOutputRefVpcPrivateSubnet2RouteTableA678073BD080831A"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsParkable-prod/PrivateNatRoute1"
+   }
+  },
+  "DataNatRoute0": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "NatGatewayId": {
+     "Ref": "NatGateway"
+    },
+    "RouteTableId": {
+     "Fn::ImportValue": "OmInsightsNetwork-prod:ExportsOutputRefVpcDataSubnet1RouteTable8A39B5EF3DFD1AE3"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsParkable-prod/DataNatRoute0"
+   }
+  },
+  "DataNatRoute1": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "NatGatewayId": {
+     "Ref": "NatGateway"
+    },
+    "RouteTableId": {
+     "Fn::ImportValue": "OmInsightsNetwork-prod:ExportsOutputRefVpcDataSubnet2RouteTableB4F85DDC3DE8C2B4"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsParkable-prod/DataNatRoute1"
+   }
+  },
+  "InternalAlb58CEEAE8": {
+   "Type": "AWS::ElasticLoadBalancingV2::LoadBalancer",
+   "Properties": {
+    "LoadBalancerAttributes": [
+     {
+      "Key": "deletion_protection.enabled",
+      "Value": "false"
+     }
+    ],
+    "Scheme": "internal",
+    "SecurityGroups": [
+     {
+      "Fn::ImportValue": "OmInsightsNetwork-prod:ExportsOutputFnGetAttSgAlbEA3AC417GroupId6CDB1929"
+     }
+    ],
+    "Subnets": [
+     {
+      "Fn::ImportValue": "OmInsightsNetwork-prod:ExportsOutputRefVpcPrivateSubnet1Subnet536B997AFD4CC940"
+     },
+     {
+      "Fn::ImportValue": "OmInsightsNetwork-prod:ExportsOutputRefVpcPrivateSubnet2Subnet3788AAA1380949A3"
+     }
+    ],
+    "Tags": [
+     {
+      "Key": "environment",
+      "Value": "prod"
+     },
+     {
+      "Key": "project",
+      "Value": "ominsights"
+     }
+    ],
+    "Type": "application"
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsParkable-prod/InternalAlb/Resource",
+    "cdk_nag": {
+     "rules_to_suppress": [
+      {
+       "reason": "QUxCIGFjY2VzcyBsb2dzIGRlZmVycmVkIHRvIFAwQiDigJQgaW50ZXJuYWwgQUxCIG9ubHk=",
+       "id": "AwsSolutions-ELB2",
+       "is_reason_encoded": true
+      }
+     ]
+    }
+   }
+  },
+  "InternalAlbHttpListener0AAACE8D": {
+   "Type": "AWS::ElasticLoadBalancingV2::Listener",
+   "Properties": {
+    "DefaultActions": [
+     {
+      "FixedResponseConfig": {
+       "ContentType": "text/plain",
+       "MessageBody": "Not Found",
+       "StatusCode": "404"
+      },
+      "Type": "fixed-response"
+     }
+    ],
+    "LoadBalancerArn": {
+     "Ref": "InternalAlb58CEEAE8"
+    },
+    "Port": 80,
+    "Protocol": "HTTP"
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsParkable-prod/InternalAlb/HttpListener/Resource",
+    "cdk_nag": {
+     "rules_to_suppress": [
+      {
+       "reason": "QUxCIGFjY2VzcyBsb2dzIGRlZmVycmVkIHRvIFAwQiDigJQgaW50ZXJuYWwgQUxCIG9ubHk=",
+       "id": "AwsSolutions-ELB2",
+       "is_reason_encoded": true
+      }
+     ]
+    }
+   }
+  },
+  "SecretsManagerEndpointSecurityGroupEA7D8B27": {
+   "Type": "AWS::EC2::SecurityGroup",
+   "Properties": {
+    "GroupDescription": "OmInsightsParkable-prod/SecretsManagerEndpoint/SecurityGroup",
+    "SecurityGroupEgress": [
+     {
+      "CidrIp": "0.0.0.0/0",
+      "Description": "Allow all outbound traffic by default",
+      "IpProtocol": "-1"
+     }
+    ],
+    "SecurityGroupIngress": [
+     {
+      "CidrIp": {
+       "Fn::ImportValue": "OmInsightsNetwork-prod:ExportsOutputFnGetAttVpc8378EB38CidrBlock14DD2396"
+      },
+      "Description": {
+       "Fn::Join": [
+        "",
+        [
+         "from ",
+         {
+          "Fn::ImportValue": "OmInsightsNetwork-prod:ExportsOutputFnGetAttVpc8378EB38CidrBlock14DD2396"
+         },
+         ":443"
+        ]
+       ]
+      },
+      "FromPort": 443,
+      "IpProtocol": "tcp",
+      "ToPort": 443
+     }
+    ],
+    "Tags": [
+     {
+      "Key": "environment",
+      "Value": "prod"
+     },
+     {
+      "Key": "project",
+      "Value": "ominsights"
+     }
+    ],
+    "VpcId": {
+     "Fn::ImportValue": "OmInsightsNetwork-prod:ExportsOutputRefVpc8378EB38272D6E3A"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsParkable-prod/SecretsManagerEndpoint/SecurityGroup/Resource",
+    "cdk_nag": {
+     "rules_to_suppress": [
+      {
+       "reason": "VlBDIENJRFIgaXMgYW4gaW50cmluc2ljIHJlZiDigJQgY2RrLW5hZyBjYW5ub3QgZXZhbHVhdGU=",
+       "id": "CdkNagValidationFailure",
+       "is_reason_encoded": true
+      }
+     ]
+    }
+   }
+  },
+  "SecretsManagerEndpoint5E83C66B": {
+   "Type": "AWS::EC2::VPCEndpoint",
+   "Properties": {
+    "PrivateDnsEnabled": true,
+    "SecurityGroupIds": [
+     {
+      "Fn::GetAtt": [
+       "SecretsManagerEndpointSecurityGroupEA7D8B27",
+       "GroupId"
+      ]
+     }
+    ],
+    "ServiceName": "com.amazonaws.ap-south-1.secretsmanager",
+    "SubnetIds": [
+     {
+      "Fn::ImportValue": "OmInsightsNetwork-prod:ExportsOutputRefVpcPrivateSubnet1Subnet536B997AFD4CC940"
+     },
+     {
+      "Fn::ImportValue": "OmInsightsNetwork-prod:ExportsOutputRefVpcPrivateSubnet2Subnet3788AAA1380949A3"
+     }
+    ],
+    "Tags": [
+     {
+      "Key": "environment",
+      "Value": "prod"
+     },
+     {
+      "Key": "project",
+      "Value": "ominsights"
+     }
+    ],
+    "VpcEndpointType": "Interface",
+    "VpcId": {
+     "Fn::ImportValue": "OmInsightsNetwork-prod:ExportsOutputRefVpc8378EB38272D6E3A"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsParkable-prod/SecretsManagerEndpoint/Resource",
+    "cdk_nag": {
+     "rules_to_suppress": [
+      {
+       "reason": "VlBDIENJRFIgaXMgYW4gaW50cmluc2ljIHJlZiDigJQgY2RrLW5hZyBjYW5ub3QgZXZhbHVhdGU=",
+       "id": "CdkNagValidationFailure",
+       "is_reason_encoded": true
+      }
+     ]
+    }
+   }
+  },
+  "BedrockRuntimeEndpointSecurityGroup3B399BDF": {
+   "Type": "AWS::EC2::SecurityGroup",
+   "Properties": {
+    "GroupDescription": "OmInsightsParkable-prod/BedrockRuntimeEndpoint/SecurityGroup",
+    "SecurityGroupEgress": [
+     {
+      "CidrIp": "0.0.0.0/0",
+      "Description": "Allow all outbound traffic by default",
+      "IpProtocol": "-1"
+     }
+    ],
+    "SecurityGroupIngress": [
+     {
+      "CidrIp": {
+       "Fn::ImportValue": "OmInsightsNetwork-prod:ExportsOutputFnGetAttVpc8378EB38CidrBlock14DD2396"
+      },
+      "Description": {
+       "Fn::Join": [
+        "",
+        [
+         "from ",
+         {
+          "Fn::ImportValue": "OmInsightsNetwork-prod:ExportsOutputFnGetAttVpc8378EB38CidrBlock14DD2396"
+         },
+         ":443"
+        ]
+       ]
+      },
+      "FromPort": 443,
+      "IpProtocol": "tcp",
+      "ToPort": 443
+     }
+    ],
+    "Tags": [
+     {
+      "Key": "environment",
+      "Value": "prod"
+     },
+     {
+      "Key": "project",
+      "Value": "ominsights"
+     }
+    ],
+    "VpcId": {
+     "Fn::ImportValue": "OmInsightsNetwork-prod:ExportsOutputRefVpc8378EB38272D6E3A"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsParkable-prod/BedrockRuntimeEndpoint/SecurityGroup/Resource",
+    "cdk_nag": {
+     "rules_to_suppress": [
+      {
+       "reason": "VlBDIENJRFIgaXMgYW4gaW50cmluc2ljIHJlZiDigJQgY2RrLW5hZyBjYW5ub3QgZXZhbHVhdGU=",
+       "id": "CdkNagValidationFailure",
+       "is_reason_encoded": true
+      }
+     ]
+    }
+   }
+  },
+  "BedrockRuntimeEndpointD9440E01": {
+   "Type": "AWS::EC2::VPCEndpoint",
+   "Properties": {
+    "PrivateDnsEnabled": true,
+    "SecurityGroupIds": [
+     {
+      "Fn::GetAtt": [
+       "BedrockRuntimeEndpointSecurityGroup3B399BDF",
+       "GroupId"
+      ]
+     }
+    ],
+    "ServiceName": "com.amazonaws.ap-south-1.bedrock-runtime",
+    "SubnetIds": [
+     {
+      "Fn::ImportValue": "OmInsightsNetwork-prod:ExportsOutputRefVpcPrivateSubnet1Subnet536B997AFD4CC940"
+     },
+     {
+      "Fn::ImportValue": "OmInsightsNetwork-prod:ExportsOutputRefVpcPrivateSubnet2Subnet3788AAA1380949A3"
+     }
+    ],
+    "Tags": [
+     {
+      "Key": "environment",
+      "Value": "prod"
+     },
+     {
+      "Key": "project",
+      "Value": "ominsights"
+     }
+    ],
+    "VpcEndpointType": "Interface",
+    "VpcId": {
+     "Fn::ImportValue": "OmInsightsNetwork-prod:ExportsOutputRefVpc8378EB38272D6E3A"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsParkable-prod/BedrockRuntimeEndpoint/Resource",
+    "cdk_nag": {
+     "rules_to_suppress": [
+      {
+       "reason": "VlBDIENJRFIgaXMgYW4gaW50cmluc2ljIHJlZiDigJQgY2RrLW5hZyBjYW5ub3QgZXZhbHVhdGU=",
+       "id": "CdkNagValidationFailure",
+       "is_reason_encoded": true
+      }
+     ]
+    }
+   }
+  },
+  "Redis": {
+   "Type": "AWS::ElastiCache::ServerlessCache",
+   "Properties": {
+    "CacheUsageLimits": {
+     "DataStorage": {
+      "Maximum": 1,
+      "Unit": "GB"
+     },
+     "ECPUPerSecond": {
+      "Maximum": 1000
+     }
+    },
+    "Engine": "redis",
+    "SecurityGroupIds": [
+     {
+      "Fn::ImportValue": "OmInsightsNetwork-prod:ExportsOutputFnGetAttSgElasticacheCDA5FB27GroupId7E115050"
+     }
+    ],
+    "ServerlessCacheName": "ominsights-sessions-prod",
+    "SubnetIds": [
+     {
+      "Fn::ImportValue": "OmInsightsNetwork-prod:ExportsOutputRefVpcDataSubnet1Subnet8E3CA4EDBB6D2B2E"
+     },
+     {
+      "Fn::ImportValue": "OmInsightsNetwork-prod:ExportsOutputRefVpcDataSubnet2Subnet25D1B0F65BC21239"
+     }
+    ],
+    "Tags": [
+     {
+      "Key": "environment",
+      "Value": "prod"
+     },
+     {
+      "Key": "project",
+      "Value": "ominsights"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsParkable-prod/Redis"
+   }
+  },
+  "SsmAlbArn18D7E760": {
+   "Type": "AWS::SSM::Parameter",
+   "Properties": {
+    "Name": "/ominsights/prod/infra/alb-arn",
+    "Tags": {
+     "environment": "prod",
+     "project": "ominsights"
+    },
+    "Type": "String",
+    "Value": {
+     "Ref": "InternalAlb58CEEAE8"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsParkable-prod/SsmAlbArn/Resource"
+   }
+  },
+  "SsmAlbDnsBA7E4082": {
+   "Type": "AWS::SSM::Parameter",
+   "Properties": {
+    "Name": "/ominsights/prod/infra/alb-dns",
+    "Tags": {
+     "environment": "prod",
+     "project": "ominsights"
+    },
+    "Type": "String",
+    "Value": {
+     "Fn::GetAtt": [
+      "InternalAlb58CEEAE8",
+      "DNSName"
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsParkable-prod/SsmAlbDns/Resource"
+   }
+  },
+  "SsmAlbListenerArn3C740485": {
+   "Type": "AWS::SSM::Parameter",
+   "Properties": {
+    "Name": "/ominsights/prod/infra/alb-listener-arn",
+    "Tags": {
+     "environment": "prod",
+     "project": "ominsights"
+    },
+    "Type": "String",
+    "Value": {
+     "Ref": "InternalAlbHttpListener0AAACE8D"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsParkable-prod/SsmAlbListenerArn/Resource"
+   }
+  },
+  "SsmElasticacheEndpoint342C2508": {
+   "Type": "AWS::SSM::Parameter",
+   "Properties": {
+    "Name": "/ominsights/prod/infra/elasticache-endpoint",
+    "Tags": {
+     "environment": "prod",
+     "project": "ominsights"
+    },
+    "Type": "String",
+    "Value": {
+     "Fn::GetAtt": [
+      "Redis",
+      "Endpoint.Address"
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsParkable-prod/SsmElasticacheEndpoint/Resource"
+   }
+  },
+  "SsmRedisEndpoint72995158": {
+   "Type": "AWS::SSM::Parameter",
+   "Properties": {
+    "Name": "/ominsights/prod/infra/redis-endpoint",
+    "Tags": {
+     "environment": "prod",
+     "project": "ominsights"
+    },
+    "Type": "String",
+    "Value": {
+     "Fn::GetAtt": [
+      "Redis",
+      "Endpoint.Address"
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsParkable-prod/SsmRedisEndpoint/Resource"
+   }
+  },
+  "SsmRedisPort5411B58C": {
+   "Type": "AWS::SSM::Parameter",
+   "Properties": {
+    "Name": "/ominsights/prod/infra/redis-port",
+    "Tags": {
+     "environment": "prod",
+     "project": "ominsights"
+    },
+    "Type": "String",
+    "Value": "6379"
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsParkable-prod/SsmRedisPort/Resource"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/2WPTU/DMAyGf8vuaWCFAxyhmqZJCKpN2hV5qbuZpU6UOKuqqv8dZRsTiJP9vn78Very8Unfz6CPhWmOhaWdHjcC5qigj58jmlKPVcuLVa2qlt9BliDYw5DV2iVBtWLB0ILBrTcLbrwjFrVBkwLJsAwu+cz+M7Z19UNPCi1EIWMdNDuwwIZ4fyr1+OK9JQNCjt8cNK/nGobc/0f/5igK8pW55rcFYA6oz9eEEwaLMVbZUjF2+e1AvK8hQIdyGXAT05TlRxKfZFL1IAfHdw96PtfPs69IVITEQh3q9SV+A9/QPMRYAQAA"
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsParkable-prod/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "AlbArn": {
+   "Value": {
+    "Ref": "InternalAlb58CEEAE8"
+   },
+   "Export": {
+    "Name": "ominsights-prod-alb-arn"
+   }
+  },
+  "AlbDnsName": {
+   "Value": {
+    "Fn::GetAtt": [
+     "InternalAlb58CEEAE8",
+     "DNSName"
+    ]
+   },
+   "Export": {
+    "Name": "ominsights-prod-alb-dns"
+   }
+  },
+  "AlbListenerArn": {
+   "Value": {
+    "Ref": "InternalAlbHttpListener0AAACE8D"
+   },
+   "Export": {
+    "Name": "ominsights-prod-alb-listener-arn"
+   }
+  },
+  "ElastiCacheEndpoint": {
+   "Value": {
+    "Fn::GetAtt": [
+     "Redis",
+     "Endpoint.Address"
+    ]
+   },
+   "Export": {
+    "Name": "ominsights-prod-elasticache-endpoint"
+   }
+  },
+  "ExportsOutputRefInternalAlb58CEEAE8CAF1FAD0": {
+   "Value": {
+    "Ref": "InternalAlb58CEEAE8"
+   },
+   "Export": {
+    "Name": "OmInsightsParkable-prod:ExportsOutputRefInternalAlb58CEEAE8CAF1FAD0"
+   }
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}

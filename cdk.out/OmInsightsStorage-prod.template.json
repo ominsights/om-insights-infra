@@ -1,0 +1,370 @@
+{
+ "Resources": {
+  "DocumentsBucket9EC9DEB9": {
+   "Type": "AWS::S3::Bucket",
+   "Properties": {
+    "BucketEncryption": {
+     "ServerSideEncryptionConfiguration": [
+      {
+       "ServerSideEncryptionByDefault": {
+        "SSEAlgorithm": "AES256"
+       }
+      }
+     ]
+    },
+    "BucketName": "ominsights-documents-prod",
+    "PublicAccessBlockConfiguration": {
+     "BlockPublicAcls": true,
+     "BlockPublicPolicy": true,
+     "IgnorePublicAcls": true,
+     "RestrictPublicBuckets": true
+    },
+    "Tags": [
+     {
+      "Key": "environment",
+      "Value": "prod"
+     },
+     {
+      "Key": "project",
+      "Value": "ominsights"
+     }
+    ],
+    "VersioningConfiguration": {
+     "Status": "Enabled"
+    }
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsStorage-prod/DocumentsBucket/Resource",
+    "cdk_nag": {
+     "rules_to_suppress": [
+      {
+       "reason": "UzMgYWNjZXNzIGxvZ2dpbmcgZGVmZXJyZWQgdG8gUDBCIOKAlCBjb3N0IG9wdGltaXNhdGlvbg==",
+       "id": "AwsSolutions-S1",
+       "is_reason_encoded": true
+      }
+     ]
+    }
+   }
+  },
+  "DocumentsBucketPolicy1F991BD4": {
+   "Type": "AWS::S3::BucketPolicy",
+   "Properties": {
+    "Bucket": {
+     "Ref": "DocumentsBucket9EC9DEB9"
+    },
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": "s3:*",
+       "Condition": {
+        "Bool": {
+         "aws:SecureTransport": "false"
+        }
+       },
+       "Effect": "Deny",
+       "Principal": {
+        "AWS": "*"
+       },
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "DocumentsBucket9EC9DEB9",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "DocumentsBucket9EC9DEB9",
+             "Arn"
+            ]
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsStorage-prod/DocumentsBucket/Policy/Resource"
+   }
+  },
+  "AssetsBucket5CB76180": {
+   "Type": "AWS::S3::Bucket",
+   "Properties": {
+    "BucketEncryption": {
+     "ServerSideEncryptionConfiguration": [
+      {
+       "ServerSideEncryptionByDefault": {
+        "SSEAlgorithm": "AES256"
+       }
+      }
+     ]
+    },
+    "BucketName": "ominsights-assets-prod",
+    "PublicAccessBlockConfiguration": {
+     "BlockPublicAcls": true,
+     "BlockPublicPolicy": true,
+     "IgnorePublicAcls": true,
+     "RestrictPublicBuckets": true
+    },
+    "Tags": [
+     {
+      "Key": "environment",
+      "Value": "prod"
+     },
+     {
+      "Key": "project",
+      "Value": "ominsights"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsStorage-prod/AssetsBucket/Resource",
+    "cdk_nag": {
+     "rules_to_suppress": [
+      {
+       "reason": "UzMgYWNjZXNzIGxvZ2dpbmcgZGVmZXJyZWQgdG8gUDBCIOKAlCBjb3N0IG9wdGltaXNhdGlvbg==",
+       "id": "AwsSolutions-S1",
+       "is_reason_encoded": true
+      }
+     ]
+    }
+   }
+  },
+  "AssetsBucketPolicyFFACF6C4": {
+   "Type": "AWS::S3::BucketPolicy",
+   "Properties": {
+    "Bucket": {
+     "Ref": "AssetsBucket5CB76180"
+    },
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": "s3:*",
+       "Condition": {
+        "Bool": {
+         "aws:SecureTransport": "false"
+        }
+       },
+       "Effect": "Deny",
+       "Principal": {
+        "AWS": "*"
+       },
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "AssetsBucket5CB76180",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "AssetsBucket5CB76180",
+             "Arn"
+            ]
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": "s3:GetObject",
+       "Effect": "Allow",
+       "Principal": {
+        "CanonicalUser": {
+         "Fn::GetAtt": [
+          "OmInsightsCdnprodDistributionOrigin17AE4FEFAS3OriginFDE38B11",
+          "S3CanonicalUserId"
+         ]
+        }
+       },
+       "Resource": {
+        "Fn::Join": [
+         "",
+         [
+          {
+           "Fn::GetAtt": [
+            "AssetsBucket5CB76180",
+            "Arn"
+           ]
+          },
+          "/*"
+         ]
+        ]
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsStorage-prod/AssetsBucket/Policy/Resource"
+   }
+  },
+  "SsmDocsBucketName222CC1A6": {
+   "Type": "AWS::SSM::Parameter",
+   "Properties": {
+    "Name": "/ominsights/prod/infra/documents-bucket-name",
+    "Tags": {
+     "environment": "prod",
+     "project": "ominsights"
+    },
+    "Type": "String",
+    "Value": {
+     "Ref": "DocumentsBucket9EC9DEB9"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsStorage-prod/SsmDocsBucketName/Resource"
+   }
+  },
+  "SsmAssetsBucketNameE0EE028F": {
+   "Type": "AWS::SSM::Parameter",
+   "Properties": {
+    "Name": "/ominsights/prod/infra/assets-bucket-name",
+    "Tags": {
+     "environment": "prod",
+     "project": "ominsights"
+    },
+    "Type": "String",
+    "Value": {
+     "Ref": "AssetsBucket5CB76180"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsStorage-prod/SsmAssetsBucketName/Resource"
+   }
+  },
+  "OmInsightsCdnprodDistributionOrigin17AE4FEFAS3OriginFDE38B11": {
+   "Type": "AWS::CloudFront::CloudFrontOriginAccessIdentity",
+   "Properties": {
+    "CloudFrontOriginAccessIdentityConfig": {
+     "Comment": "Identity for OmInsightsCdnprodDistributionOrigin17AE4FEFA"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsStorage-prod/OmInsightsCdnprodDistributionOrigin17AE4FEFAS3Origin/Resource"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/23MQQ6CMBAF0LOwL1XAhS6VxMQVRA9gaik4Aq3pTENI07ubitGNqz9/8vJznm+2fJ2ICVPZ9OkAN+4vJGTPxIRXjwX3Byd7Raxs9edaojYDyPn3XnpgiGOcsKC7WlgxKlI2qm8JTA7GNa01mrivLHSg91IqxFOjNAG9R8tojtH8EyFEUzl6Ogqsnulu9KrgWcZ3yQMBUus0waj4eckXEYc+wOgAAAA="
+   },
+   "Metadata": {
+    "aws:cdk:path": "OmInsightsStorage-prod/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "DocumentsBucketArn": {
+   "Value": {
+    "Fn::GetAtt": [
+     "DocumentsBucket9EC9DEB9",
+     "Arn"
+    ]
+   },
+   "Export": {
+    "Name": "ominsights-prod-documents-bucket-arn"
+   }
+  },
+  "DocumentsBucketName": {
+   "Value": {
+    "Ref": "DocumentsBucket9EC9DEB9"
+   },
+   "Export": {
+    "Name": "ominsights-prod-documents-bucket-name"
+   }
+  },
+  "AssetsBucketArn": {
+   "Value": {
+    "Fn::GetAtt": [
+     "AssetsBucket5CB76180",
+     "Arn"
+    ]
+   },
+   "Export": {
+    "Name": "ominsights-prod-assets-bucket-arn"
+   }
+  },
+  "AssetsBucketName": {
+   "Value": {
+    "Ref": "AssetsBucket5CB76180"
+   },
+   "Export": {
+    "Name": "ominsights-prod-assets-bucket-name"
+   }
+  },
+  "ExportsOutputFnGetAttAssetsBucket5CB76180RegionalDomainName4B1968B9": {
+   "Value": {
+    "Fn::GetAtt": [
+     "AssetsBucket5CB76180",
+     "RegionalDomainName"
+    ]
+   },
+   "Export": {
+    "Name": "OmInsightsStorage-prod:ExportsOutputFnGetAttAssetsBucket5CB76180RegionalDomainName4B1968B9"
+   }
+  },
+  "ExportsOutputRefOmInsightsCdnprodDistributionOrigin17AE4FEFAS3OriginFDE38B110767AB8A": {
+   "Value": {
+    "Ref": "OmInsightsCdnprodDistributionOrigin17AE4FEFAS3OriginFDE38B11"
+   },
+   "Export": {
+    "Name": "OmInsightsStorage-prod:ExportsOutputRefOmInsightsCdnprodDistributionOrigin17AE4FEFAS3OriginFDE38B110767AB8A"
+   }
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}

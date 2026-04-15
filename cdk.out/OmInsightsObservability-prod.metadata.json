@@ -1,0 +1,59 @@
+{
+  "/OmInsightsObservability-prod": [
+    {
+      "type": "aws:cdk:stack-tags",
+      "data": [
+        {
+          "key": "environment",
+          "value": "prod"
+        },
+        {
+          "key": "project",
+          "value": "ominsights"
+        }
+      ]
+    }
+  ],
+  "/OmInsightsObservability-prod/AlarmTopicArn": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "AlarmTopicArn"
+    }
+  ],
+  "/OmInsightsObservability-prod/BootstrapVersion": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "BootstrapVersion"
+    }
+  ],
+  "/OmInsightsObservability-prod/CheckBootstrapVersion": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "CheckBootstrapVersion"
+    }
+  ],
+  "/OmInsightsObservability-prod/AlarmTopic/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "AlarmTopicD01E77F9"
+    }
+  ],
+  "/OmInsightsObservability-prod/BedrockSpendAlarm/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "BedrockSpendAlarmED603701"
+    }
+  ],
+  "/OmInsightsObservability-prod/Dashboard/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "Dashboard9E4231ED"
+    }
+  ],
+  "/OmInsightsObservability-prod/CDKMetadata/Default": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "CDKMetadata"
+    }
+  ]
+}

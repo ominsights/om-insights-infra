@@ -1,0 +1,7 @@
+Rule ID,Resource ID,Compliance,Exception Reason,Rule Level,Rule Info
+"AwsSolutions-CFR1","OmInsightsCdn-prod/Distribution/Resource","Suppressed","Geo restriction not required at P0","Warning","The CloudFront distribution may require Geo restrictions."
+"AwsSolutions-CFR2","OmInsightsCdn-prod/Distribution/Resource","Suppressed","WAF on CloudFront deferred — WAF is on ALB","Warning","The CloudFront distribution may require integration with AWS WAF."
+"AwsSolutions-CFR3","OmInsightsCdn-prod/Distribution/Resource","Suppressed","CloudFront access logging deferred to P0B","Error","The CloudFront distribution does not have access logging enabled."
+"AwsSolutions-CFR4","OmInsightsCdn-prod/Distribution/Resource","Suppressed","Custom SSL cert deferred — using default CloudFront cert","Error","The CloudFront distribution allows for SSLv3 or TLSv1 for HTTPS viewer connections."
+"AwsSolutions-CFR5","OmInsightsCdn-prod/Distribution/Resource","Compliant","N/A","Error","The CloudFront distributions uses SSLv3 or TLSv1 for communication to the origin."
+"AwsSolutions-CFR7","OmInsightsCdn-prod/Distribution/Resource","Compliant","N/A","Error","The CloudFront distribution does not use an origin access control with an S3 origin."

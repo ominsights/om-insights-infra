@@ -1,0 +1,21 @@
+{
+  "version": "53.0.0",
+  "files": {
+    "6eecd5e699d843aa25b8cbfda491e7bcb3d51a9ab7a6ee1f58c776acb6f4bee9": {
+      "displayName": "OmInsightsObservability-prod Template",
+      "source": {
+        "path": "OmInsightsObservability-prod.template.json",
+        "packaging": "file"
+      },
+      "destinations": {
+        "current_account-ap-south-1-7e7f01dd": {
+          "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-ap-south-1",
+          "objectKey": "6eecd5e699d843aa25b8cbfda491e7bcb3d51a9ab7a6ee1f58c776acb6f4bee9.json",
+          "region": "ap-south-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-ap-south-1"
+        }
+      }
+    }
+  },
+  "dockerImages": {}
+}
