@@ -1,2 +1,0 @@
-Rule ID,Resource ID,Compliance,Exception Reason,Rule Level,Rule Info
-"AwsSolutions-SNS3","OmInsightsObservability-prod/AlarmTopic/Resource","Suppressed","SNS SSL enforcement deferred to P0B","Error","The SNS Topic does not require publishers to use SSL."

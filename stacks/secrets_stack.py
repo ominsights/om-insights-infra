@@ -82,5 +82,5 @@ class OmInsightsSecretsStack(Stack):
         ssm.StringParameter(
             self, "ParamFpEmbeddingModel",
             parameter_name="/ominsights/prod/file-processing/embedding-model-id",
-            string_value="amazon.titan-embed-text-v2:0"
+            string_value="text-embedding-3-small"
         )
