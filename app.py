@@ -92,6 +92,8 @@ cdn = OmInsightsCdnStack(
 observability = OmInsightsObservabilityStack(
     app, f"OmInsightsObservability-{env_name}",
     env=aws_env, config=config,
+    input_dlq=messaging.input_dlq,
+    worker_dlq=messaging.worker_dlq,
 )
 
 # ── Phase 3: Secrets + Config ───────────────────────────────────────
