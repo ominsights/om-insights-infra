@@ -57,6 +57,12 @@ PROD_CONFIG = {
         "https://app.ominsights.in",
     ],
 
+    # Python package registry
+    "codeartifact_domain": "ominsights",
+    "codeartifact_python_repository": "ominsights-python",
+    "github_actions_owner": "ominsights",
+    "github_shared_package_repository": "ominsights-shared",
+
     # Tags
     "tags": {
         "project": "ominsights",

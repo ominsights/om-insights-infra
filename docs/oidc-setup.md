@@ -1,5 +1,10 @@
 # GitHub OIDC Federation Setup
 
+> Current note: `OmInsightsPackageRegistry-prod` now manages the GitHub OIDC
+> provider and the scoped `ominsights-shared-publish-prod` role for shared-layer
+> CodeArtifact publishing. Use this document for broader deploy-role setup, not
+> for the shared package publish path.
+
 ## Why OIDC
 Eliminates long-lived IAM access keys in GitHub secrets.
 GitHub Actions assumes an IAM role via short-lived OIDC tokens.
