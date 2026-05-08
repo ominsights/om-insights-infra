@@ -44,3 +44,9 @@ Thumbs.db
 *.swp
 *.swo
 *~
+
+# Hypothesis testing artifacts
+.hypothesis/
+
+# Mypy cache
+.mypy_cache/
