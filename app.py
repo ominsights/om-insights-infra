@@ -23,6 +23,7 @@ from stacks.api_stack import OmInsightsApiStack
 from stacks.cdn_stack import OmInsightsCdnStack
 from stacks.observability_stack import OmInsightsObservabilityStack
 from stacks.secrets_stack import OmInsightsSecretsStack
+from stacks.package_registry_stack import OmInsightsPackageRegistryStack
 
 app = cdk.App()
 
@@ -52,6 +53,11 @@ network = OmInsightsNetworkStack(
 
 storage = OmInsightsStorageStack(
     app, f"OmInsightsStorage-{env_name}",
+    env=aws_env, config=config,
+)
+
+package_registry = OmInsightsPackageRegistryStack(
+    app, f"OmInsightsPackageRegistry-{env_name}",
     env=aws_env, config=config,
 )
 
@@ -92,6 +98,8 @@ cdn = OmInsightsCdnStack(
 observability = OmInsightsObservabilityStack(
     app, f"OmInsightsObservability-{env_name}",
     env=aws_env, config=config,
+    input_dlq=messaging.input_dlq,
+    worker_dlq=messaging.worker_dlq,
 )
 
 # ── Phase 3: Secrets + Config ───────────────────────────────────────

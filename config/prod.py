@@ -46,9 +46,22 @@ PROD_CONFIG = {
 
     # CloudWatch
     "log_retention_days": 7,
+    # Optional: set via config or CDK context once an operator mailbox exists.
+    "alarm_email": None,
 
     # WAF
     "waf_rate_limit": 100,  # per 5 min per IP
+    "api_cors_allowed_origins": [
+        "https://ominsights.in",
+        "https://www.ominsights.in",
+        "https://app.ominsights.in",
+    ],
+
+    # Python package registry
+    "codeartifact_domain": "ominsights",
+    "codeartifact_python_repository": "ominsights-python",
+    "github_actions_owner": "ominsights",
+    "github_shared_package_repository": "ominsights-shared",
 
     # Tags
     "tags": {
