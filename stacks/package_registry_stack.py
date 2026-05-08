@@ -95,7 +95,7 @@ class OmInsightsPackageRegistryStack(Stack):
         )
         package_arn = (
             f"arn:{Aws.PARTITION}:codeartifact:{self.region}:{self.account}:package/"
-            f"{domain_name}/{repository_name}/pypi/ominsights-shared"
+            f"{domain_name}/{repository_name}/pypi//ominsights-shared"
         )
 
         publish_role.add_to_policy(
