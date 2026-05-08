@@ -15,7 +15,6 @@ class OmInsightsSecretsStack(Stack):
             "jwt-secret",
             "openai-api-key",
             "llamaparse-api-key",
-            "langfuse-keys",
             "ce-api-key"
         ]
 

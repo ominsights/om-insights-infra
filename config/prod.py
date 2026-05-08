@@ -51,6 +51,11 @@ PROD_CONFIG = {
 
     # WAF
     "waf_rate_limit": 100,  # per 5 min per IP
+    "api_cors_allowed_origins": [
+        "https://ominsights.in",
+        "https://www.ominsights.in",
+        "https://app.ominsights.in",
+    ],
 
     # Tags
     "tags": {

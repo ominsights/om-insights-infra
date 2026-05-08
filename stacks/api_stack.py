@@ -31,6 +31,9 @@ class OmInsightsApiStack(Stack):
         super().__init__(scope, id, **kwargs)
 
         env_name = config["env_name"]
+        cors_allowed_origins = config.get("api_cors_allowed_origins") or []
+        if env_name == "prod" and ("*" in cors_allowed_origins or not cors_allowed_origins):
+            raise ValueError("Prod API CORS origins must be explicit; wildcard origins are not allowed")
 
         # ── VPC Link ─────────────────────────────────────────────────
         self.vpc_link = apigwv2.VpcLink(
@@ -47,7 +50,7 @@ class OmInsightsApiStack(Stack):
             cors_preflight=apigwv2.CorsPreflightOptions(
                 allow_headers=["authorization", "content-type", "x-api-key"],
                 allow_methods=[apigwv2.CorsHttpMethod.ANY],
-                allow_origins=["*"],  # tighten to real domains post-deploy
+                allow_origins=cors_allowed_origins,
             ),
         )
 
