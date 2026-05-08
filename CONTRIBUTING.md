@@ -4,6 +4,8 @@ The infra repo owns base/shared AWS infrastructure for OmInsights: network, stor
 
 ## Prerequisites
 
+Baseline OmInsights tools: Python 3.11, Node.js 20+ for current UI/CDK tooling, AWS CLI, and Docker. Install only the tools needed by this repo.
+
 - Python 3.11
 - Node.js and AWS CDK CLI
 - AWS CLI authenticated to account `119623945317`
