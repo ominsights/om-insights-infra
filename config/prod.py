@@ -46,8 +46,10 @@ PROD_CONFIG = {
 
     # CloudWatch
     "log_retention_days": 7,
-    # Optional: set via config or CDK context once an operator mailbox exists.
+    # Required before prod synth/deploy. Pass -c alarm_email=ops@example.com
+    # if keeping committed config free of personal/operator addresses.
     "alarm_email": None,
+    "allow_missing_alarm_subscriber": False,
 
     # WAF
     "waf_rate_limit": 100,  # per 5 min per IP

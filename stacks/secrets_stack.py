@@ -75,11 +75,17 @@ class OmInsightsSecretsStack(Stack):
         ssm.StringParameter(
             self, "ParamContextEngineMcpEmbeddingProvider",
             parameter_name="/ominsights/prod/context-engine/mcp-embedding-provider",
-            string_value="openai"
+            string_value="bedrock"
         )
         
         ssm.StringParameter(
             self, "ParamFpEmbeddingModel",
             parameter_name="/ominsights/prod/file-processing/embedding-model-id",
-            string_value="text-embedding-3-small"
+            string_value="amazon.titan-embed-text-v2:0"
+        )
+
+        ssm.StringParameter(
+            self, "ParamFpEmbeddingDimensions",
+            parameter_name="/ominsights/prod/file-processing/embedding-dimensions",
+            string_value="1024"
         )

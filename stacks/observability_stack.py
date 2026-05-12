@@ -34,6 +34,16 @@ class OmInsightsObservabilityStack(Stack):
             topic_name=f"ominsights-alarms-{env_name}",
         )
         alarm_email = config.get("alarm_email") or self.node.try_get_context("alarm_email")
+        allow_missing_alarm_subscriber = str(
+            config.get("allow_missing_alarm_subscriber")
+            or self.node.try_get_context("allow_missing_alarm_subscriber")
+            or "false"
+        ).lower() == "true"
+        if env_name == "prod" and not alarm_email and not allow_missing_alarm_subscriber:
+            raise ValueError(
+                "alarm_email is required for prod observability so DLQ/spend alarms have a subscriber. "
+                "Set config alarm_email or pass -c alarm_email=ops@example.com."
+            )
         if alarm_email:
             self.alarm_topic.add_subscription(
                 sns_subscriptions.EmailSubscription(alarm_email)
