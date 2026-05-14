@@ -15,12 +15,14 @@ class OmInsightsSecretsStack(Stack):
             "jwt-secret",
             "openai-api-key",
             "llamaparse-api-key",
-            "ce-api-key"
+            "ce-api-key",
+            "internal-service-api-key",
+            "legal/ecourts-india-api-token"
         ]
 
         for secret_name in secrets:
             secret = secretsmanager.Secret(
-                self, f"Secret-{secret_name}",
+                self, f"Secret-{secret_name.replace('/', '-')}",
                 secret_name=f"ominsights/prod/{secret_name}",
                 description=f"Placeholder for {secret_name}",
                 # create secret with dummy payload. Admins MUST overwrite this via CLI.

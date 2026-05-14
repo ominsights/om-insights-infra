@@ -96,10 +96,19 @@ def main():
 
     # 6. Check Secrets Manager secrets exist
     sm = boto3.client("secretsmanager", region_name=region)
-    for secret_name in ["mongodb-uri", "jwt-secret"]:
+    for secret_name in [
+        "mongodb-uri",
+        "jwt-secret",
+        "openai-api-key",
+        "ce-api-key",
+        "internal-service-api-key",
+        "legal/ecourts-india-api-token",
+    ]:
         try:
-            sm.describe_secret(SecretId=f"ominsights/{env}/{secret_name}")
-            results.append(check(f"Secret {secret_name}", True, "exists"))
+            secret = sm.get_secret_value(SecretId=f"ominsights/{env}/{secret_name}")
+            secret_value = secret.get("SecretString") or ""
+            ready = "REPLACE_ME" not in secret_value and bool(secret_value.strip())
+            results.append(check(f"Secret {secret_name}", ready, "configured" if ready else "placeholder"))
         except Exception as e:
             results.append(check(f"Secret {secret_name}", False, str(e)))
 

@@ -12,6 +12,7 @@ from aws_cdk import (
     aws_cloudfront as cloudfront,
     aws_cloudfront_origins as origins,
     aws_s3 as s3,
+    aws_ssm as ssm,
 )
 from cdk_nag import NagSuppressions
 from constructs import Construct
@@ -104,3 +105,10 @@ class OmInsightsCdnStack(Stack):
         CfnOutput(self, "CloudFrontDomainName",
             value=self.distribution.distribution_domain_name,
             export_name=f"ominsights-{env_name}-cf-domain-name")
+
+        ssm.StringParameter(
+            self,
+            "CloudFrontDomainNameParameter",
+            parameter_name=f"/ominsights/{env_name}/infra/cf-domain-name",
+            string_value=self.distribution.distribution_domain_name,
+        )
