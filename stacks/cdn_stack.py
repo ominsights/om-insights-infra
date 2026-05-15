@@ -1,7 +1,7 @@
 """
 OmInsightsCdnStack — CloudFront distribution with S3 OAC origin.
 
-Serves the Angular Admin Portal as a single-page application.
+Serves the Angular OmInsights UI as a single-page application.
 Uses OAI (Origin Access Identity) to avoid cross-stack circular dependency
 that OAC causes when the bucket is in a different stack.
 """
@@ -78,7 +78,7 @@ class OmInsightsCdnStack(Stack):
             ],
             default_root_object="index.html",
             price_class=cloudfront.PriceClass.PRICE_CLASS_200,
-            comment=f"OmInsights {env_name} Admin Portal CDN",
+            comment=f"OmInsights {env_name} UI CDN",
         )
 
         # ── cdk-nag suppressions ─────────────────────────────────────
