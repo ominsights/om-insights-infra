@@ -64,6 +64,13 @@ PROD_CONFIG = {
     "codeartifact_python_repository": "ominsights-python",
     "github_actions_owner": "ominsights",
     "github_shared_package_repository": "ominsights-shared",
+    "github_codeartifact_read_repositories": [
+        "om-insights-business-service",
+        "om-insights-context-engine",
+        "om-insights-mcp-servers",
+        "om-insights-file-processing",
+        "om-insights-infra",
+    ],
 
     # Tags
     "tags": {
