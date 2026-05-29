@@ -25,6 +25,7 @@ class OmInsightsPackageRegistryStack(Stack):
         repository_name = config.get("codeartifact_python_repository", "ominsights-python")
         github_owner = config.get("github_actions_owner", "ominsights")
         github_shared_repo = config.get("github_shared_package_repository", "ominsights-shared")
+        github_read_repos = config.get("github_codeartifact_read_repositories", [])
 
         domain = codeartifact.CfnDomain(
             self,
@@ -88,6 +89,27 @@ class OmInsightsPackageRegistryStack(Stack):
             description="GitHub Actions role for publishing ominsights-shared to CodeArtifact",
         )
 
+        read_role = iam.Role(
+            self,
+            "CodeArtifactReadRole",
+            role_name=f"ominsights-codeartifact-read-{env_name}",
+            assumed_by=iam.FederatedPrincipal(
+                github_oidc_provider.open_id_connect_provider_arn,
+                conditions={
+                    "StringEquals": {
+                        "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
+                    },
+                    "StringLike": {
+                        "token.actions.githubusercontent.com:sub": [
+                            f"repo:{github_owner}/{repo}:*" for repo in github_read_repos
+                        ],
+                    },
+                },
+                assume_role_action="sts:AssumeRoleWithWebIdentity",
+            ),
+            description="GitHub Actions role for installing private OmInsights Python packages from CodeArtifact",
+        )
+
         domain_arn = f"arn:{Aws.PARTITION}:codeartifact:{self.region}:{self.account}:domain/{domain_name}"
         repository_arn = (
             f"arn:{Aws.PARTITION}:codeartifact:{self.region}:{self.account}:repository/"
@@ -104,7 +126,23 @@ class OmInsightsPackageRegistryStack(Stack):
                 resources=[domain_arn],
             )
         )
+        read_role.add_to_policy(
+            iam.PolicyStatement(
+                actions=["codeartifact:GetAuthorizationToken"],
+                resources=[domain_arn],
+            )
+        )
         publish_role.add_to_policy(
+            iam.PolicyStatement(
+                actions=[
+                    "codeartifact:DescribeRepository",
+                    "codeartifact:GetRepositoryEndpoint",
+                    "codeartifact:ReadFromRepository",
+                ],
+                resources=[repository_arn],
+            )
+        )
+        read_role.add_to_policy(
             iam.PolicyStatement(
                 actions=[
                     "codeartifact:DescribeRepository",
@@ -131,8 +169,23 @@ class OmInsightsPackageRegistryStack(Stack):
                 resources=["*"],
             )
         )
+        read_role.add_to_policy(
+            iam.PolicyStatement(
+                actions=["sts:GetServiceBearerToken"],
+                conditions={"StringEquals": {"sts:AWSServiceName": "codeartifact.amazonaws.com"}},
+                resources=["*"],
+            )
+        )
         NagSuppressions.add_resource_suppressions(
             publish_role,
+            [{
+                "id": "AwsSolutions-IAM5",
+                "reason": "sts:GetServiceBearerToken for CodeArtifact requires Resource '*' and is constrained by sts:AWSServiceName.",
+            }],
+            apply_to_children=True,
+        )
+        NagSuppressions.add_resource_suppressions(
+            read_role,
             [{
                 "id": "AwsSolutions-IAM5",
                 "reason": "sts:GetServiceBearerToken for CodeArtifact requires Resource '*' and is constrained by sts:AWSServiceName.",
@@ -145,6 +198,12 @@ class OmInsightsPackageRegistryStack(Stack):
             "SsmGitHubPublishRoleArn",
             parameter_name=f"{prefix}/github-publish-role-arn",
             string_value=publish_role.role_arn,
+        )
+        ssm.StringParameter(
+            self,
+            "SsmGitHubReadRoleArn",
+            parameter_name=f"{prefix}/github-read-role-arn",
+            string_value=read_role.role_arn,
         )
 
         CfnOutput(
@@ -164,4 +223,10 @@ class OmInsightsPackageRegistryStack(Stack):
             "GitHubSharedLayerPublishRoleArn",
             value=publish_role.role_arn,
             export_name=f"ominsights-{env_name}-shared-layer-publish-role-arn",
+        )
+        CfnOutput(
+            self,
+            "GitHubCodeArtifactReadRoleArn",
+            value=read_role.role_arn,
+            export_name=f"ominsights-{env_name}-codeartifact-read-role-arn",
         )
